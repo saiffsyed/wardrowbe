@@ -222,7 +222,7 @@ function PendingOutfitsCard() {
                       src={item.thumbnail_url}
                       alt={item.name || typeLabel(item.type)}
                       fill
-                      className="object-cover"
+                      className="object-contain"
                       sizes="40px"
                     />
                   ) : (

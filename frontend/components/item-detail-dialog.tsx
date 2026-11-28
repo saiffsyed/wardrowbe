@@ -577,7 +577,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                         src={currentImage.url}
                         alt={item.name || typeLabel(item.type)}
                         fill
-                        className="object-cover"
+                        className="object-contain p-3"
                         sizes="(max-width: 640px) 100vw, 50vw"
                       />
                       {allImages.length > 1 && (
@@ -622,7 +622,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                     className={`relative w-12 h-12 rounded border-2 overflow-hidden flex-shrink-0 ${activeImageIndex === 0 ? 'border-primary' : 'border-transparent'}`}
                     onClick={() => setActiveImageIndex(0)}
                   >
-                    <Image src={imageUrl} alt={t('view.primaryImage')} fill className="object-cover" sizes="48px" />
+                    <Image src={imageUrl} alt={t('view.primaryImage')} fill className="object-contain" sizes="48px" />
                   </button>
                   {(item.additional_images || []).map((img, idx) => (
                     <div key={img.id} className="relative flex-shrink-0">
@@ -630,7 +630,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                         className={`relative w-12 h-12 rounded border-2 overflow-hidden ${activeImageIndex === idx + 1 ? 'border-primary' : 'border-transparent'}`}
                         onClick={() => setActiveImageIndex(idx + 1)}
                       >
-                        <Image src={img.thumbnail_url || img.image_url} alt="" fill className="object-cover" sizes="48px" />
+                        <Image src={img.thumbnail_url || img.image_url} alt="" fill className="object-contain" sizes="48px" />
                       </button>
                       {isEditing && (
                         <div className="absolute -top-1 -right-1 flex gap-0.5">
@@ -1024,7 +1024,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                                             alt={oi.name || typeLabel(oi.type)}
                                             width={20}
                                             height={20}
-                                            className="object-cover w-full h-full"
+                                            className="object-contain w-full h-full"
                                           />
                                         )}
                                       </div>
