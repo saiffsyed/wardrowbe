@@ -478,7 +478,8 @@
       "optionalStep": "Label photos (optional)",
       "optionalHint": "Add a photo of the care label and the size, material and care are read for you.",
       "tryAgain": "Try again",
-      "saveAndFind": "Save & find"
+      "saveAndFind": "Save & find",
+      "photoDeleted": "Label photo deleted"
     },
     "display": {
       "title": "Display",
@@ -1099,6 +1100,22 @@
       "tooManyPhotos": "This item already keeps 4 extra photos. Remove one first.",
       "aiDisabled": "AI pictures are off on this server.",
       "overLimit": "This month's AI limit is used up."
+    },
+    "photos": {
+      "mine": "Mine",
+      "catalogue": "Catalogue",
+      "shop": "Shop",
+      "main": "Main photo",
+      "makeMain": "Make main",
+      "delete": "Delete",
+      "deleted": "Photo deleted",
+      "undo": "Undo",
+      "more": "Photo options",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "photoNumber": "Photo {number}",
+      "add": "Add a photo",
+      "failed": "That didn’t work. Try again."
     }
   }
 }

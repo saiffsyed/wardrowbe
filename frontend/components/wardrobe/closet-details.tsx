@@ -345,19 +345,19 @@ export function ClosetDetails({ item }: { item: Item }) {
           <div className="flex items-center justify-between gap-2">
             <SectionLabel>{t('title')}</SectionLabel>
             <div className="-my-1 flex items-center">
-              <Button variant="ghost" size="sm" className="h-9 gap-1.5 text-xs" onClick={() => setScanning(true)}>
-                <ScanLine className="h-3.5 w-3.5" aria-hidden="true" />
-                {t('scanLabel')}
+              <Button variant="ghost" size="sm" className="h-9 min-w-9 gap-1.5 px-2 text-xs" onClick={() => setScanning(true)}>
+                <ScanLine className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                <span className="sr-only sm:not-sr-only">{t('scanLabel')}</span>
               </Button>
               {item.brand && (
-                <Button variant="ghost" size="sm" className="h-9 gap-1.5 text-xs" onClick={() => setFinding(true)}>
-                  <Search className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t('findOnline')}
+                <Button variant="ghost" size="sm" className="h-9 min-w-9 gap-1.5 px-2 text-xs" onClick={() => setFinding(true)}>
+                  <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                  <span className="sr-only sm:not-sr-only">{t('findOnline')}</span>
                 </Button>
               )}
-              <Button variant="ghost" size="sm" className="h-9 gap-1.5 text-xs" onClick={startEditing}>
-                <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                {hasAnything ? t('edit') : t('add')}
+              <Button variant="ghost" size="sm" className="h-9 min-w-9 gap-1.5 px-2 text-xs" onClick={startEditing}>
+                <Pencil className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                <span className="sr-only sm:not-sr-only">{hasAnything ? t('edit') : t('add')}</span>
               </Button>
             </div>
           </div>

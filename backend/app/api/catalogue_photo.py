@@ -89,7 +89,9 @@ async def use_catalogue_photo(
     if path is None or not path.exists():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Draft not found")
     try:
-        await replace_main_photo(db, item, path.read_bytes(), filename="catalogue.jpg")
+        await replace_main_photo(
+            db, item, path.read_bytes(), filename="catalogue.jpg", source="catalogue"
+        )
     except TooManyPhotos:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail="TOO_MANY_PHOTOS"

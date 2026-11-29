@@ -478,7 +478,8 @@
       "optionalStep": "ラベルの写真（任意）",
       "optionalHint": "洗濯表示ラベルの写真を追加すると、サイズ・素材・お手入れ方法が自動で読み取られます。",
       "tryAgain": "もう一度試す",
-      "saveAndFind": "保存して探す"
+      "saveAndFind": "保存して探す",
+      "photoDeleted": "タグの写真を削除しました"
     },
     "display": {
       "title": "表示",
@@ -1099,6 +1100,22 @@
       "tooManyPhotos": "このアイテムには追加写真が既に4枚あります。先に1枚削除してください。",
       "aiDisabled": "このサーバーではAI画像がオフです。",
       "overLimit": "今月のAI上限に達しました。"
+    },
+    "photos": {
+      "mine": "自分の写真",
+      "catalogue": "カタログ",
+      "shop": "ショップ",
+      "main": "メイン写真",
+      "makeMain": "メインにする",
+      "delete": "削除",
+      "deleted": "写真を削除しました",
+      "undo": "元に戻す",
+      "more": "写真のオプション",
+      "previous": "前の写真",
+      "next": "次の写真",
+      "photoNumber": "写真 {number}",
+      "add": "写真を追加",
+      "failed": "うまくいきませんでした。もう一度お試しください。"
     }
   }
 }

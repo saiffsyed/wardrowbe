@@ -478,7 +478,8 @@
       "optionalStep": "Photos de l'étiquette (facultatif)",
       "optionalHint": "Ajoutez une photo de l'étiquette d'entretien : la taille, la matière et l'entretien seront lus pour vous.",
       "tryAgain": "Réessayer",
-      "saveAndFind": "Enregistrer et chercher"
+      "saveAndFind": "Enregistrer et chercher",
+      "photoDeleted": "Photo d’étiquette supprimée"
     },
     "display": {
       "title": "Affichage",
@@ -1099,6 +1100,22 @@
       "tooManyPhotos": "Cet article a déjà 4 photos en plus. Supprimes-en une d'abord.",
       "aiDisabled": "Les images IA sont désactivées sur ce serveur.",
       "overLimit": "La limite IA de ce mois est atteinte."
+    },
+    "photos": {
+      "mine": "Le mien",
+      "catalogue": "Catalogue",
+      "shop": "Boutique",
+      "main": "Photo principale",
+      "makeMain": "Mettre en principale",
+      "delete": "Supprimer",
+      "deleted": "Photo supprimée",
+      "undo": "Annuler",
+      "more": "Options de la photo",
+      "previous": "Photo précédente",
+      "next": "Photo suivante",
+      "photoNumber": "Photo {number}",
+      "add": "Ajouter une photo",
+      "failed": "Ça n’a pas marché. Réessayez."
     }
   }
 }

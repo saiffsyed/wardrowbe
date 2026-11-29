@@ -478,7 +478,8 @@
       "optionalStep": "標籤照片（選填）",
       "optionalHint": "新增洗滌標籤的照片，尺寸、材質和保養方式會自動讀取。",
       "tryAgain": "再試一次",
-      "saveAndFind": "儲存並查找"
+      "saveAndFind": "儲存並查找",
+      "photoDeleted": "標籤照片已刪除"
     },
     "display": {
       "title": "顯示",
@@ -1099,6 +1100,22 @@
       "tooManyPhotos": "這件衣物已有 4 張附加照片，請先刪除一張。",
       "aiDisabled": "此伺服器上的 AI 圖片已關閉。",
       "overLimit": "本月的 AI 額度已用完。"
+    },
+    "photos": {
+      "mine": "我的",
+      "catalogue": "型錄圖",
+      "shop": "商店",
+      "main": "主圖",
+      "makeMain": "設為主圖",
+      "delete": "刪除",
+      "deleted": "照片已刪除",
+      "undo": "復原",
+      "more": "照片選項",
+      "previous": "上一張",
+      "next": "下一張",
+      "photoNumber": "照片 {number}",
+      "add": "新增照片",
+      "failed": "沒有成功，請再試一次。"
     }
   }
 }

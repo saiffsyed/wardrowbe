@@ -113,6 +113,8 @@ async def test_a_draft_is_made_counted_and_then_used(
         .all()
     )
     assert kept == [own]
+    # The new main photo is labelled as the catalogue one.
+    assert used.json()["tags"]["photo_sources"] == {used.json()["image_path"]: "catalogue"}
     # A draft is used once.
     again = await client.post(
         f"{ITEMS}/{item.id}/catalogue-photo/{body['draft_id']}/use", headers=auth_headers

@@ -122,7 +122,7 @@ async def use_product(
             status_code=status.HTTP_502_BAD_GATEWAY, detail="The shop's picture could not be loaded"
         ) from e
     try:
-        await replace_main_photo(db, item, image_bytes, filename="shop.jpg")
+        await replace_main_photo(db, item, image_bytes, filename="shop.jpg", source="shop")
     except TooManyPhotos:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail="TOO_MANY_PHOTOS"

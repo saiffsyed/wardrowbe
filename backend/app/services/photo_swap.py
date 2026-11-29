@@ -19,8 +19,16 @@ class TooManyPhotos(Exception):
     """The item already keeps as many extra photos as it can."""
 
 
+PHOTO_SOURCES_KEY = "photo_sources"
+
+
 async def replace_main_photo(
-    db: AsyncSession, item: ClothingItem, image_bytes: bytes, *, filename: str = "photo.jpg"
+    db: AsyncSession,
+    item: ClothingItem,
+    image_bytes: bytes,
+    *,
+    filename: str = "photo.jpg",
+    source: str | None = None,
 ) -> None:
     count = (
         await db.execute(select(func.count()).where(ItemImage.item_id == item.id))
@@ -57,4 +65,12 @@ async def replace_main_photo(
     item.thumbnail_path = paths["thumbnail_path"]
     item.image_hash = paths["image_hash"]
     item.original_image_path = None
+    # Which photos came from a shop or the catalogue maker, keyed by file, so the app can label
+    # them ("Shop", "Catalogue") wherever they move between main and extra. Unlisted = own photo.
+    if source:
+        tags = dict(item.tags or {})
+        sources = dict(tags.get(PHOTO_SOURCES_KEY) or {})
+        sources[paths["image_path"]] = source
+        tags[PHOTO_SOURCES_KEY] = sources
+        item.tags = tags
     await db.flush()

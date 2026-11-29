@@ -478,7 +478,8 @@
       "optionalStep": "라벨 사진 (선택)",
       "optionalHint": "케어 라벨 사진을 추가하면 사이즈, 소재, 관리 방법을 자동으로 읽어 드립니다.",
       "tryAgain": "다시 시도",
-      "saveAndFind": "저장하고 찾기"
+      "saveAndFind": "저장하고 찾기",
+      "photoDeleted": "라벨 사진을 삭제했어요"
     },
     "display": {
       "title": "화면",
@@ -1099,6 +1100,22 @@
       "tooManyPhotos": "이 아이템에는 추가 사진이 이미 4장 있어요. 먼저 하나를 지워 주세요.",
       "aiDisabled": "이 서버에서는 AI 이미지가 꺼져 있어요.",
       "overLimit": "이번 달 AI 한도를 다 썼어요."
+    },
+    "photos": {
+      "mine": "내 사진",
+      "catalogue": "카탈로그",
+      "shop": "쇼핑몰",
+      "main": "대표 사진",
+      "makeMain": "대표로 설정",
+      "delete": "삭제",
+      "deleted": "사진을 삭제했어요",
+      "undo": "실행 취소",
+      "more": "사진 옵션",
+      "previous": "이전 사진",
+      "next": "다음 사진",
+      "photoNumber": "사진 {number}",
+      "add": "사진 추가",
+      "failed": "잘 안 됐어요. 다시 시도해 주세요."
     }
   }
 }

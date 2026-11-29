@@ -478,7 +478,8 @@
       "optionalStep": "标签照片（可选）",
       "optionalHint": "添加洗涤标签的照片，尺码、材质和护理方式会自动读取。",
       "tryAgain": "重试",
-      "saveAndFind": "保存并查找"
+      "saveAndFind": "保存并查找",
+      "photoDeleted": "标签照片已删除"
     },
     "display": {
       "title": "显示",
@@ -1099,6 +1100,22 @@
       "tooManyPhotos": "这件衣物已有 4 张附加照片，请先删除一张。",
       "aiDisabled": "此服务器上的 AI 图片已关闭。",
       "overLimit": "本月的 AI 额度已用完。"
+    },
+    "photos": {
+      "mine": "我的",
+      "catalogue": "目录图",
+      "shop": "商店",
+      "main": "主图",
+      "makeMain": "设为主图",
+      "delete": "删除",
+      "deleted": "照片已删除",
+      "undo": "撤销",
+      "more": "照片选项",
+      "previous": "上一张",
+      "next": "下一张",
+      "photoNumber": "照片 {number}",
+      "add": "添加照片",
+      "failed": "没有成功，请重试。"
     }
   }
 }

@@ -478,7 +478,8 @@
       "optionalStep": "Etikettfotos (optional)",
       "optionalHint": "Füge ein Foto des Pflegeetiketts hinzu, dann werden Größe, Material und Pflege für dich gelesen.",
       "tryAgain": "Erneut versuchen",
-      "saveAndFind": "Speichern & finden"
+      "saveAndFind": "Speichern & finden",
+      "photoDeleted": "Etikettfoto gelöscht"
     },
     "display": {
       "title": "Darstellung",
@@ -1099,6 +1100,22 @@
       "tooManyPhotos": "Dieses Teil hat schon 4 weitere Fotos. Lösche zuerst eines.",
       "aiDisabled": "KI-Bilder sind auf diesem Server aus.",
       "overLimit": "Das KI-Limit für diesen Monat ist aufgebraucht."
+    },
+    "photos": {
+      "mine": "Meins",
+      "catalogue": "Katalog",
+      "shop": "Shop",
+      "main": "Hauptfoto",
+      "makeMain": "Als Hauptfoto",
+      "delete": "Löschen",
+      "deleted": "Foto gelöscht",
+      "undo": "Rückgängig",
+      "more": "Foto-Optionen",
+      "previous": "Vorheriges Foto",
+      "next": "Nächstes Foto",
+      "photoNumber": "Foto {number}",
+      "add": "Foto hinzufügen",
+      "failed": "Das hat nicht geklappt. Bitte erneut versuchen."
     }
   }
 }

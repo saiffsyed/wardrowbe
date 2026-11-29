@@ -215,6 +215,8 @@ class TestUseProduct:
         assert body["tags"]["source_url"] == "https://shop.example/p"
         assert body["tags"]["currency"] == "EUR"
         assert float(body["purchase_price"]) == 39.95
+        # The shop photo is labelled as such; the own photo, unlisted, reads as the person's own.
+        assert body["tags"]["photo_sources"] == {body["image_path"]: "shop"}
 
         main = await db_session.scalar(
             select(ClothingItem.image_path).where(ClothingItem.id == item.id)

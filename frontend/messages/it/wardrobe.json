@@ -478,7 +478,8 @@
       "optionalStep": "Foto dell'etichetta (facoltativo)",
       "optionalHint": "Aggiungi una foto dell'etichetta di manutenzione: taglia, materiale e cura vengono letti per te.",
       "tryAgain": "Riprova",
-      "saveAndFind": "Salva e cerca"
+      "saveAndFind": "Salva e cerca",
+      "photoDeleted": "Foto dell’etichetta eliminata"
     },
     "display": {
       "title": "Aspetto",
@@ -1099,6 +1100,22 @@
       "tooManyPhotos": "Questo capo ha già 4 foto extra. Eliminane una prima.",
       "aiDisabled": "Le immagini IA sono disattivate su questo server.",
       "overLimit": "Il limite IA di questo mese è esaurito."
+    },
+    "photos": {
+      "mine": "Mia",
+      "catalogue": "Catalogo",
+      "shop": "Negozio",
+      "main": "Foto principale",
+      "makeMain": "Rendi principale",
+      "delete": "Elimina",
+      "deleted": "Foto eliminata",
+      "undo": "Annulla",
+      "more": "Opzioni foto",
+      "previous": "Foto precedente",
+      "next": "Foto successiva",
+      "photoNumber": "Foto {number}",
+      "add": "Aggiungi una foto",
+      "failed": "Non ha funzionato. Riprova."
     }
   }
 }

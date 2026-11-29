@@ -24,10 +24,6 @@ import {
   Layers,
   Droplets,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Plus,
-  Star,
   ImageIcon,
   MoreHorizontal,
   FolderPlus,
@@ -71,7 +67,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { toast } from 'sonner';
 import { SplitPhotoDialog } from '@/components/split-photo-dialog';
 import { ApiError } from '@/lib/api';
-import { useUpdateItem, useDeleteItem, useReanalyzeItem, useRotateImage, useRemoveBackground, useRestoreOriginal, useReplaceItemImage, useLogWear, useLogWash, useWashHistory, useItemWearStats, useItemWearHistory, useAddItemImage, useDeleteItemImage, useSetPrimaryImage } from '@/lib/hooks/use-items';
+import { useUpdateItem, useDeleteItem, useReanalyzeItem, useRotateImage, useRemoveBackground, useRestoreOriginal, useReplaceItemImage, useLogWear, useLogWash, useWashHistory, useItemWearStats, useItemWearHistory } from '@/lib/hooks/use-items';
 import { CLOTHING_SUBTYPES, Item } from '@/lib/types';
 import {
   useClothingTypes,
@@ -105,6 +101,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ClosetDetails } from '@/components/wardrobe/closet-details';
 import { AddToCollectionDialog } from '@/components/wardrobe/add-to-collection';
 import { CataloguePhotoDialog } from '@/components/wardrobe/catalogue-photo-dialog';
+import { ItemPhotos } from '@/components/wardrobe/item-photos';
+import { useDeleteItemWithUndo } from '@/lib/hooks/use-undo-delete';
 import { LaundryMenuItems } from '@/components/wardrobe/laundry';
 import { CUSTOM_KIND_PREFIX, useCustomKinds } from '@/lib/hooks/use-wardrobe-categories';
 import { formatDate } from '@/lib/utils';
@@ -200,10 +198,10 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
   const [showCollections, setShowCollections] = useState(false);
   const [showCatalogue, setShowCatalogue] = useState(false);
   const [showWearHistory, setShowWearHistory] = useState(false);
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   const updateItem = useUpdateItem();
   const deleteItem = useDeleteItem();
+  const deleteItemWithUndo = useDeleteItemWithUndo();
   const reanalyzeItem = useReanalyzeItem();
   const rotateImage = useRotateImage();
   const removeBackground = useRemoveBackground();
@@ -217,9 +215,6 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
   const { data: washHistory } = useWashHistory(item?.id || '');
   const { data: wearStats } = useItemWearStats(item?.id || '');
   const { data: wearHistory } = useItemWearHistory(item?.id || '', 20);
-  const addImage = useAddItemImage();
-  const deleteImage = useDeleteItemImage();
-  const setPrimary = useSetPrimaryImage();
 
   useEffect(() => {
     if (item) {
@@ -227,7 +222,6 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
       setTagDraft(draftFromTags(item.tags, primaryColorOfItem(item)));
       setEditBase(item);
       setIsEditing(false);
-      setActiveImageIndex(0);
     }
   }, [item?.id]);
 
@@ -292,20 +286,15 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
     }
   };
 
-  const handleDelete = async () => {
-    try {
-      await deleteItem.mutateAsync(item.id);
-      setShowDeleteConfirm(false);
-      onOpenChange(false);
-      toast.success(t('actions.deleted'), {
-        description: item.name ? t('actions.deletedWithName', { name: item.name }) : t('actions.deletedFallback'),
-      });
-    } catch (error) {
-      console.error('Failed to delete item:', error);
-      toast.error(t('actions.deleteError'), {
-        description: t('actions.deleteErrorDescription'),
-      });
-    }
+  // Deleted at once with a few seconds to Undo (ours), instead of a confirmation.
+  const handleDelete = () => {
+    setShowDeleteConfirm(false);
+    onOpenChange(false);
+    deleteItemWithUndo(
+      item.id,
+      item.name ? t('actions.deletedWithName', { name: item.name }) : t('actions.deletedFallback'),
+      t('actions.deleteError')
+    );
   };
 
   const handleToggleFavorite = async () => {
@@ -371,7 +360,6 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
     try {
       await replaceImage.mutateAsync({ itemId: item.id, file });
       setImageKey((k) => k + 1);
-      setActiveImageIndex(0);
       toast.success(t('actions.imageReplaced'));
     } catch (error) {
       console.error('Failed to replace image:', error);
@@ -559,131 +547,22 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
           </DialogHeader>
 
           {/* Scrollable content */}
-          <div className="flex-1 overflow-y-auto overscroll-contain p-6 pt-4">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-6 pt-4">
             <div className="grid gap-6 sm:grid-cols-2 [&>*]:min-w-0">
-            {/* Image Gallery */}
-            <div className="space-y-2">
-              <div className="photo-ground relative aspect-square rounded-lg overflow-hidden">
-                {(() => {
-                  const allImages = [
-                    { url: `${imageUrl}&v=${imageKey}`, id: 'primary' },
-                    ...(item.additional_images || []).map((img) => ({ url: img.image_url, id: img.id })),
-                  ];
-                  const currentImage = allImages[activeImageIndex] || allImages[0];
-                  return (
-                    <>
-                      <Image
-                        key={`${currentImage.id}-${imageKey}`}
-                        src={currentImage.url}
-                        alt={item.name || typeLabel(item.type)}
-                        fill
-                        className="object-contain p-3"
-                        sizes="(max-width: 640px) 100vw, 50vw"
-                      />
-                      {allImages.length > 1 && (
-                        <>
-                          <button
-                            className="absolute left-1 top-1/2 -translate-y-1/2 bg-black/50 text-white rounded-full p-1 hover:bg-black/70"
-                            onClick={() => setActiveImageIndex((i) => (i - 1 + allImages.length) % allImages.length)}
-                          >
-                            <ChevronLeft className="h-4 w-4" />
-                          </button>
-                          <button
-                            className="absolute right-1 top-1/2 -translate-y-1/2 bg-black/50 text-white rounded-full p-1 hover:bg-black/70"
-                            onClick={() => setActiveImageIndex((i) => (i + 1) % allImages.length)}
-                          >
-                            <ChevronRight className="h-4 w-4" />
-                          </button>
-                          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
-                            {allImages.map((_, idx) => (
-                              <button
-                                key={idx}
-                                className={`w-1.5 h-1.5 rounded-full ${idx === activeImageIndex ? 'bg-white' : 'bg-white/50'}`}
-                                onClick={() => setActiveImageIndex(idx)}
-                              />
-                            ))}
-                          </div>
-                        </>
-                      )}
-                    </>
-                  );
-                })()}
-                {isAnalyzing && (
+            {/* Image Gallery: swipe, labels, ⋯ Make main / Delete with Undo (ours) */}
+            <ItemPhotos
+              item={item}
+              mainUrl={`${imageUrl}&v=${imageKey}`}
+              isEditing={isEditing}
+              overlay={
+                isAnalyzing && (
                   <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-2">
                     <Loader2 className="h-8 w-8 text-white animate-spin" />
                     <span className="text-white text-sm font-medium">{t('view.aiAnalyzing')}</span>
                   </div>
-                )}
-              </div>
-              {/* Thumbnail strip */}
-              {(item.additional_images?.length > 0 || isEditing) && (
-                <div className="flex gap-1.5 overflow-x-auto">
-                  <button
-                    className={`relative w-12 h-12 rounded border-2 overflow-hidden flex-shrink-0 ${activeImageIndex === 0 ? 'border-primary' : 'border-transparent'}`}
-                    onClick={() => setActiveImageIndex(0)}
-                  >
-                    <Image src={imageUrl} alt={t('view.primaryImage')} fill className="object-contain" sizes="48px" />
-                  </button>
-                  {(item.additional_images || []).map((img, idx) => (
-                    <div key={img.id} className="relative flex-shrink-0">
-                      <button
-                        className={`relative w-12 h-12 rounded border-2 overflow-hidden ${activeImageIndex === idx + 1 ? 'border-primary' : 'border-transparent'}`}
-                        onClick={() => setActiveImageIndex(idx + 1)}
-                      >
-                        <Image src={img.thumbnail_url || img.image_url} alt="" fill className="object-contain" sizes="48px" />
-                      </button>
-                      {isEditing && (
-                        <div className="absolute -top-1 -right-1 flex gap-0.5">
-                          <button
-                            className="bg-primary text-primary-foreground rounded-full p-0.5 hover:bg-primary/90"
-                            title={t('titles.setAsPrimary')}
-                            onClick={() => {
-                              setPrimary.mutate({ itemId: item.id, imageId: img.id });
-                              setActiveImageIndex(0);
-                            }}
-                          >
-                            <Star className="h-2.5 w-2.5" />
-                          </button>
-                          <button
-                            className="bg-destructive text-destructive-foreground rounded-full p-0.5 hover:bg-destructive/90"
-                            title={t('titles.deleteImage')}
-                            onClick={() => {
-                              deleteImage.mutate({ itemId: item.id, imageId: img.id });
-                              if (activeImageIndex > idx) setActiveImageIndex((i) => i - 1);
-                            }}
-                          >
-                            <X className="h-2.5 w-2.5" />
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                  {isEditing && (item.additional_images?.length || 0) < 4 && (
-                    <label
-                      className="w-12 h-12 rounded border-2 border-dashed border-muted-foreground/30 flex items-center justify-center cursor-pointer hover:border-primary/50 flex-shrink-0"
-                    >
-                      {addImage.isPending ? (
-                        <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-                      ) : (
-                        <Plus className="h-4 w-4 text-muted-foreground" />
-                      )}
-                      <input
-                        type="file"
-                        accept={ACCEPTED_IMAGE_INPUT}
-                        className="hidden"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            addImage.mutate({ itemId: item.id, file });
-                          }
-                          e.target.value = '';
-                        }}
-                      />
-                    </label>
-                  )}
-                </div>
-              )}
-            </div>
+                )
+              }
+            />
 
             {/* Details */}
             <div className="space-y-4">
@@ -1127,7 +1006,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                   variant="ghost"
                   size="sm"
                   className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                  onClick={() => setShowDeleteConfirm(true)}
+                  onClick={handleDelete}
                 >
                   <Trash2 className="h-4 w-4 mr-2" />
                   {t('actions.deleteItem')}

@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { getErrorMessage } from '@/lib/api';
 import { useDeleteLabelPhoto, useLabelPhotos } from '@/lib/hooks/use-label-scan';
+import { deleteWithUndo } from '@/lib/undo';
 
 // The photos kept of an item's labels. Tapping one opens it large enough to read, with the
 // option to remove it.
@@ -16,17 +17,42 @@ export function LabelPhotos({ itemId }: { itemId: string }) {
   const t = useTranslations('wardrobe.closet.labelScan');
   const { data: photos } = useLabelPhotos(itemId);
   const remove = useDeleteLabelPhoto();
+  const tc = useTranslations('common');
   const [openId, setOpenId] = useState<string | null>(null);
-  const openIndex = photos?.findIndex((photo) => photo.id === openId) ?? -1;
-  const openPhoto = openIndex >= 0 ? photos![openIndex] : null;
+  // Deleted but still inside their Undo window.
+  const [hidden, setHidden] = useState<Set<string>>(new Set());
+  const shown = photos?.filter((photo) => !hidden.has(photo.id));
+  const openIndex = shown?.findIndex((photo) => photo.id === openId) ?? -1;
+  const openPhoto = openIndex >= 0 ? shown![openIndex] : null;
 
-  if (!photos?.length) return null;
+  const deletePhoto = (photoId: string) => {
+    const keep = (on: boolean) =>
+      setHidden((previous) => {
+        const next = new Set(previous);
+        if (on) next.add(photoId);
+        else next.delete(photoId);
+        return next;
+      });
+    deleteWithUndo({
+      message: t('photoDeleted'),
+      undoLabel: tc('undo'),
+      hide: () => {
+        keep(true);
+        setOpenId(null);
+      },
+      restore: () => keep(false),
+      commit: () => remove.mutateAsync({ itemId, photoId }),
+      onError: (error) => toast.error(getErrorMessage(error, t('removeFailed'))),
+    });
+  };
+
+  if (!shown?.length) return null;
 
   return (
     <div className="space-y-2">
       <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('photos')}</h3>
       <ul className="flex gap-2 overflow-x-auto">
-        {photos.map((photo, index) => (
+        {shown.map((photo, index) => (
           <li key={photo.id} className="shrink-0">
             <button
               type="button"
@@ -61,15 +87,7 @@ export function LabelPhotos({ itemId }: { itemId: string }) {
                   variant="ghost"
                   className="gap-1.5 text-destructive hover:text-destructive"
                   disabled={remove.isPending}
-                  onClick={() =>
-                    remove.mutate(
-                      { itemId, photoId: openPhoto.id },
-                      {
-                        onSuccess: () => setOpenId(null),
-                        onError: (error) => toast.error(getErrorMessage(error, t('removeFailed'))),
-                      }
-                    )
-                  }
+                  onClick={() => deletePhoto(openPhoto.id)}
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                   {t('deletePhoto')}

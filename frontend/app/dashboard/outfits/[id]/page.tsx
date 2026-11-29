@@ -26,6 +26,7 @@ import { LineageCard } from '@/components/shared/lineage-card';
 import { CloneToLookbookDialog } from '@/components/shared/clone-to-lookbook-dialog';
 import { AddToCollectionButton, ArrangeLookButton } from '@/components/wardrobe/add-to-collection';
 import { useDeleteOutfit, useOutfit, useOutfits } from '@/lib/hooks/use-outfits';
+import { useDeleteOutfitWithUndo } from '@/lib/hooks/use-undo-delete';
 import { useWearToday } from '@/lib/hooks/use-studio';
 import { useUserToday } from '@/lib/hooks/use-user';
 import { useOutfitTitle } from '@/lib/hooks/use-outfit-title';
@@ -46,6 +47,7 @@ export default function OutfitDetailPage() {
 
   const { data: outfit, isLoading } = useOutfit(outfitId);
   const deleteMutation = useDeleteOutfit();
+  const deleteOutfitWithUndo = useDeleteOutfitWithUndo();
   const wearTodayMutation = useWearToday(outfitId ?? '');
   const getUserToday = useUserToday();
 
@@ -80,15 +82,10 @@ export default function OutfitDetailPage() {
     }
   };
 
-  const handleDelete = async () => {
-    if (!confirm(t('detail.deleteConfirm'))) return;
-    try {
-      await deleteMutation.mutateAsync(outfit.id);
-      toast.success(t('detail.deleted'));
-      router.push('/dashboard/outfits');
-    } catch (error) {
-      toast.error(getErrorMessage(error, t('detail.deleteError')));
-    }
+  // Deleted at once with a few seconds to Undo (ours), instead of a confirmation.
+  const handleDelete = () => {
+    router.push('/dashboard/outfits');
+    deleteOutfitWithUndo(outfit.id, t('detail.deleted'), t('detail.deleteError'));
   };
 
   const title = getTitle(outfit);

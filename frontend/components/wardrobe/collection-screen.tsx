@@ -36,6 +36,7 @@ import {
 import { useOccasionLabel, useTypeLabel } from '@/lib/hooks/use-translated-constants';
 import { LookCard } from './look-tile';
 import { useOutfitLayouts } from '@/lib/hooks/use-outfit-layouts';
+import { useDeleteCollectionWithUndo } from '@/lib/hooks/use-undo-delete';
 import { CollectionNameDialog } from './collection-name-dialog';
 import { tabHref } from './wardrobe-tabs';
 
@@ -63,6 +64,7 @@ export function CollectionScreen({ collectionId }: { collectionId: string }) {
   );
   const rename = useRenameCollection();
   const remove = useDeleteCollection();
+  const deleteWithUndo = useDeleteCollectionWithUndo();
   const removeEntry = useRemoveFromCollection();
   const [editing, setEditing] = useState(false);
   const [renaming, setRenaming] = useState(false);
@@ -143,7 +145,11 @@ export function CollectionScreen({ collectionId }: { collectionId: string }) {
                   <Pencil className="mr-2 h-4 w-4" aria-hidden="true" />
                   {t('rename')}
                 </DropdownMenuItem>
-                <DropdownMenuItem className="text-destructive" onSelect={() => setConfirmDelete(true)}>
+                <DropdownMenuItem className="text-destructive" onSelect={() => {
+                    // Deleted at once with a few seconds to Undo, instead of a confirmation.
+                    router.push(tabHref('collections'));
+                    deleteWithUndo(collection.id, t('deleted', { name: collection.name }), t('saveError'));
+                  }}>
                   <Trash2 className="mr-2 h-4 w-4" aria-hidden="true" />
                   {t('delete')}
                 </DropdownMenuItem>
