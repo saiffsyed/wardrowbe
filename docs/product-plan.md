@@ -127,6 +127,11 @@ Three main areas: **Wardrobe** (tabs Clothes / Lookbook / Collections), **Outfit
      very good so let's keep this")
   3. **AI photo try-on**: both users are comfortable sending body photos to an AI
      service. No 3D avatar.
+     **Agreed 29 Nov:** an app feature for everyone who uses the app, each with their own
+     body photos (2–3 full-body: front, side, fitted clothes) plus height and measurements.
+     It must show the clothes on the person's real body (shape, belly, height, complexion),
+     never an imagined model: the AI dresses the person's own photo. Test Nano Banana against
+     a dedicated try-on model on the same photo before choosing. Built later (Stage 4).
 
 ### AI provider (Saiff's choice, 26 Nov; comparison https://claude.ai/artifact/42NuVRqPhvvPbWDixmmCaT)
 - **Google for everything**, on the **paid** API (paid data is not used for training;
