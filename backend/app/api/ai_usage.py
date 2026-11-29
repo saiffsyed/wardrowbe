@@ -13,7 +13,7 @@ from sqlalchemy import select
 from app.database import DbSession
 from app.models.ai_usage import AIUsage
 from app.models.user import User
-from app.services import ai_spend
+from app.services import ai_spend, ai_usage
 from app.utils.auth import get_current_user
 
 router = APIRouter(prefix="/ai", tags=["AI"])
@@ -78,7 +78,8 @@ async def usage(
         by_feature.setdefault(row.feature, []).append(row)
     features = []
     for feature, uses in by_feature.items():
-        calls = sum(u.calls for u in uses)
+        # A search line counts searches, not uses of the feature.
+        calls = sum(u.calls for u in uses if u.model != ai_usage.SEARCH_MODEL)
         cost = sum(u.micro_usd for u in uses) * rate
         priced = calls - sum(u.unpriced_calls for u in uses)
         features.append(

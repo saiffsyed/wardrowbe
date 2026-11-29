@@ -170,6 +170,10 @@ Upstream remote: `https://github.com/Anyesh/wardrowbe`.
   garment detection; with 2+ pieces it offers `POST /items/{id}/outfit-pieces`
   (`backend/app/api/outfit_photo.py`: crops become items, whole photo kept as an extra, original
   archived, catalogue photos made in a background task after tagging). Hook `lib/hooks/use-outfit-pieces.ts`.
+- Compare picture models (owner only): `backend/app/api/picture_test.py` (`POST /items/{id}/picture-test`,
+  standard / half size `512` / Lite model found by listing the key's models, each saved as a catalogue
+  draft), `catalogue_photo.generate_with(model, size)`; frontend `components/wardrobe/picture-test.tsx`
+  (⋯ menu entry and dialog), `lib/hooks/use-picture-test.ts`.
 - Selecting clothes: press and hold a piece (`components/wardrobe/press-to-select.tsx`, wrapping
   each tile in the wardrobe page); the bulk bar is hidden on phones until something is selected.
 - Item details the user owns go in the `clothing_items.tags` JSON (`USER_TAG_KEYS` in

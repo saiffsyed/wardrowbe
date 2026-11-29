@@ -1135,7 +1135,8 @@
         "catalogue_photo": "カタログ写真",
         "suggestions": "提案",
         "split": "写真の分割",
-        "other": "その他"
+        "other": "その他",
+        "picture_test": "画像テスト"
       }
     },
     "outfitPieces": {
@@ -1145,6 +1146,21 @@
       "keepOne": "1点のままにする",
       "added": "{count, plural, other {#点を追加しました}}",
       "failed": "追加できませんでした。もう一度お試しください。"
+    },
+    "pictureTest": {
+      "menu": "画像モデルを比較",
+      "title": "画像を比較",
+      "working": "3枚作成中…",
+      "mine": "自分の写真",
+      "standard": "標準",
+      "half": "半分のサイズ",
+      "lite": "軽量",
+      "use": "使う",
+      "noPicture": "画像なし",
+      "saved": "新しい写真を保存しました",
+      "failed": "うまくいきませんでした。もう一度お試しください。",
+      "aiDisabled": "AI画像はオフです。",
+      "overLimit": "今月のAI上限に達しました。"
     }
   }
 }

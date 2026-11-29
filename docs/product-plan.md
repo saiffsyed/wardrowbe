@@ -147,6 +147,15 @@ Three main areas: **Wardrobe** (tabs Clothes / Lookbook / Collections), **Outfit
   **Next, after ~2 weeks of real use:** re-run some real requests on a cheaper model (Flash-Lite)
   and show both answers side by side; Saiff decides **per feature** whether to switch. The aim is
   to optimise where a cheaper model does as well, not to move to the cheapest.
+- **Free tier vs paid (checked 29 Nov, comparison sites):** the free tier only covers reading (about
+  20 requests a day for Gemini 3.8 Flash); search grounding and picture models (Nano Banana) have no
+  free API tier, so the app stays on the paid key alone. On the paid plan the first **5,000 Google
+  searches a month are included**, so Find online costs only its tokens (the AI spend screen counts
+  searches that way). Cheaper pictures: half size ("512", about $0.045) or a "Lite" picture model
+  (about $0.034). **Compare picture models** (owner only, item ⋯ menu) makes one piece's catalogue
+  photo as Standard, Half size and Lite (when Google offers a Lite model to the key) beside the own
+  photo, with each one's cost and Use. Saiff tries it on 3 clothes and decides. For the try-on
+  (Stage 4), test Nano Banana 2 against Google's virtual try-on model (about $0.06, clothes only).
 - Expected use 20–100 try-ons a month; **spending limit €10 a month**, set both in the
   Google account and in the app (the app stops at the limit). Prices from comparison sites
   in Nov 2026; check Google's own price page before going live.

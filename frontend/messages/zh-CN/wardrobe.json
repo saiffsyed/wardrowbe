@@ -1135,7 +1135,8 @@
         "catalogue_photo": "目录图",
         "suggestions": "建议",
         "split": "拆分照片",
-        "other": "其他"
+        "other": "其他",
+        "picture_test": "图片测试"
       }
     },
     "outfitPieces": {
@@ -1145,6 +1146,21 @@
       "keepOne": "保留为一件",
       "added": "{count, plural, other {已添加 # 件}}",
       "failed": "无法添加，请重试。"
+    },
+    "pictureTest": {
+      "menu": "比较图像模型",
+      "title": "比较图片",
+      "working": "正在生成 3 张图片…",
+      "mine": "我的",
+      "standard": "标准",
+      "half": "半尺寸",
+      "lite": "轻量",
+      "use": "使用",
+      "noPicture": "没有图片",
+      "saved": "已保存新照片",
+      "failed": "没有成功，请重试。",
+      "aiDisabled": "AI 图片未开启。",
+      "overLimit": "本月 AI 额度已用完。"
     }
   }
 }

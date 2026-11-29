@@ -1135,7 +1135,8 @@
         "catalogue_photo": "Photos catalogue",
         "suggestions": "Suggestions",
         "split": "Découpe de photos",
-        "other": "Autre"
+        "other": "Autre",
+        "picture_test": "Tests d’image"
       }
     },
     "outfitPieces": {
@@ -1145,6 +1146,21 @@
       "keepOne": "Garder en un",
       "added": "{count, plural, one {# pièce ajoutée} other {# pièces ajoutées}}",
       "failed": "Impossible d’ajouter les pièces. Réessayez."
+    },
+    "pictureTest": {
+      "menu": "Comparer les modèles d’image",
+      "title": "Comparer les images",
+      "working": "Création de 3 images…",
+      "mine": "Le mien",
+      "standard": "Standard",
+      "half": "Demi-taille",
+      "lite": "Léger",
+      "use": "Utiliser",
+      "noPicture": "Pas d’image",
+      "saved": "Nouvelle photo enregistrée",
+      "failed": "Ça n’a pas marché. Réessayez.",
+      "aiDisabled": "Les images IA ne sont pas activées.",
+      "overLimit": "La limite IA du mois est atteinte."
     }
   }
 }

@@ -1135,7 +1135,8 @@
         "catalogue_photo": "Katalogfotos",
         "suggestions": "Vorschläge",
         "split": "Fotos aufteilen",
-        "other": "Sonstiges"
+        "other": "Sonstiges",
+        "picture_test": "Bildtests"
       }
     },
     "outfitPieces": {
@@ -1145,6 +1146,21 @@
       "keepOne": "Als eins behalten",
       "added": "{count, plural, one {# Teil hinzugefügt} other {# Teile hinzugefügt}}",
       "failed": "Die Teile konnten nicht hinzugefügt werden. Bitte erneut versuchen."
+    },
+    "pictureTest": {
+      "menu": "Bildmodelle vergleichen",
+      "title": "Bilder vergleichen",
+      "working": "3 Bilder werden erstellt…",
+      "mine": "Meins",
+      "standard": "Standard",
+      "half": "Halbe Größe",
+      "lite": "Leicht",
+      "use": "Nehmen",
+      "noPicture": "Kein Bild",
+      "saved": "Neues Foto gespeichert",
+      "failed": "Das hat nicht geklappt. Bitte erneut versuchen.",
+      "aiDisabled": "KI-Bilder sind nicht eingeschaltet.",
+      "overLimit": "Das KI-Limit dieses Monats ist erreicht."
     }
   }
 }

@@ -101,6 +101,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ClosetDetails } from '@/components/wardrobe/closet-details';
 import { AddToCollectionDialog } from '@/components/wardrobe/add-to-collection';
 import { CataloguePhotoDialog } from '@/components/wardrobe/catalogue-photo-dialog';
+import { PictureTestDialog, PictureTestMenuItem } from '@/components/wardrobe/picture-test';
 import { ItemPhotos } from '@/components/wardrobe/item-photos';
 import { useDeleteItemWithUndo } from '@/lib/hooks/use-undo-delete';
 import { LaundryMenuItems } from '@/components/wardrobe/laundry';
@@ -197,6 +198,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
   const [showSplit, setShowSplit] = useState(false);
   const [showCollections, setShowCollections] = useState(false);
   const [showCatalogue, setShowCatalogue] = useState(false);
+  const [showPictureTest, setShowPictureTest] = useState(false);
   const [showWearHistory, setShowWearHistory] = useState(false);
 
   const updateItem = useUpdateItem();
@@ -439,6 +441,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                     <Sparkles className="mr-2 h-4 w-4" />
                     {tw('closet.cataloguePhoto.menu')}
                   </DropdownMenuItem>
+                  <PictureTestMenuItem onSelect={() => setShowPictureTest(true)} />
                   <DropdownMenuItem title={tw('closet.collections.addTitle')} onSelect={() => setShowCollections(true)}>
                     <FolderPlus className="mr-2 h-4 w-4" />
                     {tw('closet.collections.addTitle')}
@@ -1018,6 +1021,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
       </Dialog>
 
       <CataloguePhotoDialog item={item} open={showCatalogue} onOpenChange={setShowCatalogue} />
+      <PictureTestDialog item={item} open={showPictureTest} onOpenChange={setShowPictureTest} />
 
       <AddToCollectionDialog
         open={showCollections}

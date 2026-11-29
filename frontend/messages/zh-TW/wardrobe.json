@@ -1135,7 +1135,8 @@
         "catalogue_photo": "型錄圖",
         "suggestions": "建議",
         "split": "拆分照片",
-        "other": "其他"
+        "other": "其他",
+        "picture_test": "圖片測試"
       }
     },
     "outfitPieces": {
@@ -1145,6 +1146,21 @@
       "keepOne": "保留為一件",
       "added": "{count, plural, other {已新增 # 件}}",
       "failed": "無法新增，請再試一次。"
+    },
+    "pictureTest": {
+      "menu": "比較圖像模型",
+      "title": "比較圖片",
+      "working": "正在產生 3 張圖片…",
+      "mine": "我的",
+      "standard": "標準",
+      "half": "半尺寸",
+      "lite": "輕量",
+      "use": "使用",
+      "noPicture": "沒有圖片",
+      "saved": "已儲存新照片",
+      "failed": "沒有成功，請再試一次。",
+      "aiDisabled": "AI 圖片未開啟。",
+      "overLimit": "本月 AI 額度已用完。"
     }
   }
 }

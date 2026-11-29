@@ -30,8 +30,16 @@ _PRICES: dict[str, list[tuple[date | None, float, float]]] = {
     "gemini-3.1-flash-image-preview": [(None, 0.50, 60.0)],
     "gemini-3-pro-image-preview": [(None, 2.00, 120.0)],
 }
-# Google Search behind "Find online": billed per search the model runs.
-SEARCH_QUERY_MICRO_USD = 14_000  # $14 per 1,000
+# Models not in the list above, priced by a part of their name (first match wins).
+_PRICE_PATTERNS: list[tuple[str, float, float]] = [
+    # "Lite" picture model: about $0.034 a picture (Nov 2026 comparison sites).
+    ("flash-lite-image", 0.25, 30.0),
+]
+# Google Search behind "Find online": on the paid plan the first 5,000 searches a month (shared by
+# all Gemini 3 models of the project) are included, then $14 per 1,000.
+SEARCH_QUERY_MICRO_USD = 14_000
+SEARCH_FREE_PER_MONTH = 5_000
+SEARCH_MODEL = "google-search"
 
 # Which feature an upstream AI call belongs to, by the name it is made under.
 _TASK_FEATURES = {
@@ -40,7 +48,16 @@ _TASK_FEATURES = {
     "label reading": "labels",
     "garment detection": "split",
 }
-FEATURES = ("tagging", "labels", "find_online", "catalogue_photo", "suggestions", "split", "other")
+FEATURES = (
+    "tagging",
+    "labels",
+    "find_online",
+    "catalogue_photo",
+    "picture_test",
+    "suggestions",
+    "split",
+    "other",
+)
 
 
 def _overrides() -> dict[str, tuple[float, float]]:
@@ -67,7 +84,17 @@ def price_of(model: str, on: date | None = None) -> tuple[float, float] | None:
     for start, per_in, per_out in _PRICES.get(name, []):
         if start is None or on >= start:
             return per_in, per_out
+    for part, per_in, per_out in _PRICE_PATTERNS:
+        if part in name:
+            return per_in, per_out
     return None
+
+
+def search_fee_micro_usd(before: int, searches: int) -> int:
+    """What `searches` more searches cost when `before` were already run this month."""
+    over_after = max(0, before + searches - SEARCH_FREE_PER_MONTH)
+    over_before = max(0, before - SEARCH_FREE_PER_MONTH)
+    return (over_after - over_before) * SEARCH_QUERY_MICRO_USD
 
 
 def cost_micro_usd(
@@ -117,39 +144,70 @@ async def record(
     model: str,
     tokens: tuple[int, int] | None,
     *,
-    extra_micro_usd: int = 0,
+    searches: int = 0,
 ) -> None:
     if os.environ.get("AI_USAGE_LOG", "true").lower() in ("0", "false", "no"):
         return
     try:
-        await asyncio.wait_for(_write(feature, model, tokens, extra_micro_usd), timeout=5)
+        await asyncio.wait_for(_write(feature, model, tokens, searches), timeout=5)
     except Exception as e:  # noqa: BLE001 - writing this down must never break the request
         logger.warning(f"Could not record AI usage for {feature}: {e}")
 
 
-async def _write(feature: str, model: str, tokens: tuple[int, int] | None, extra: int) -> None:
-    from app.database import async_session_maker
-
-    input_tokens, output_tokens = tokens or (0, 0)
-    cost = cost_micro_usd(model, input_tokens, output_tokens)
-    values = {
-        "month": datetime.now(UTC).strftime("%Y-%m"),
-        "feature": feature if feature in FEATURES else "other",
-        "model": _plain(model)[:100] or "unknown",
-        "calls": 1,
-        "input_tokens": input_tokens,
-        "output_tokens": output_tokens,
-        "micro_usd": (cost or 0) + extra,
-        "unpriced_calls": 0 if cost is not None else 1,
-    }
+def _upsert(values: dict):
     statement = insert(AIUsage).values(**values)
-    statement = statement.on_conflict_do_update(
+    return statement.on_conflict_do_update(
         index_elements=[AIUsage.month, AIUsage.feature, AIUsage.model],
         set_={
             key: getattr(AIUsage, key) + statement.excluded[key]
             for key in ("calls", "input_tokens", "output_tokens", "micro_usd", "unpriced_calls")
         },
     )
+
+
+async def _write(feature: str, model: str, tokens: tuple[int, int] | None, searches: int) -> None:
+    from sqlalchemy import func, select
+
+    from app.database import async_session_maker
+
+    month = datetime.now(UTC).strftime("%Y-%m")
+    feature = feature if feature in FEATURES else "other"
+    input_tokens, output_tokens = tokens or (0, 0)
+    cost = cost_micro_usd(model, input_tokens, output_tokens)
     async with async_session_maker() as session:
-        await session.execute(statement)
+        await session.execute(
+            _upsert(
+                {
+                    "month": month,
+                    "feature": feature,
+                    "model": _plain(model)[:100] or "unknown",
+                    "calls": 1,
+                    "input_tokens": input_tokens,
+                    "output_tokens": output_tokens,
+                    "micro_usd": cost or 0,
+                    "unpriced_calls": 0 if cost is not None else 1,
+                }
+            )
+        )
+        if searches:
+            # The searches are their own line, counted for the month across every feature.
+            before = await session.scalar(
+                select(func.coalesce(func.sum(AIUsage.calls), 0)).where(
+                    AIUsage.month == month, AIUsage.model == SEARCH_MODEL
+                )
+            )
+            await session.execute(
+                _upsert(
+                    {
+                        "month": month,
+                        "feature": feature,
+                        "model": SEARCH_MODEL,
+                        "calls": searches,
+                        "input_tokens": 0,
+                        "output_tokens": 0,
+                        "micro_usd": search_fee_micro_usd(int(before or 0), searches),
+                        "unpriced_calls": 0,
+                    }
+                )
+            )
         await session.commit()

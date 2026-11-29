@@ -1135,7 +1135,8 @@
         "catalogue_photo": "카탈로그 사진",
         "suggestions": "추천",
         "split": "사진 나누기",
-        "other": "기타"
+        "other": "기타",
+        "picture_test": "이미지 테스트"
       }
     },
     "outfitPieces": {
@@ -1145,6 +1146,21 @@
       "keepOne": "하나로 두기",
       "added": "{count, plural, other {#개를 추가했어요}}",
       "failed": "추가하지 못했어요. 다시 시도해 주세요."
+    },
+    "pictureTest": {
+      "menu": "이미지 모델 비교",
+      "title": "이미지 비교",
+      "working": "3장 만드는 중…",
+      "mine": "내 사진",
+      "standard": "표준",
+      "half": "절반 크기",
+      "lite": "라이트",
+      "use": "사용",
+      "noPicture": "이미지 없음",
+      "saved": "새 사진을 저장했어요",
+      "failed": "잘 안 됐어요. 다시 시도해 주세요.",
+      "aiDisabled": "AI 이미지가 꺼져 있어요.",
+      "overLimit": "이번 달 AI 한도에 도달했어요."
     }
   }
 }

@@ -1135,7 +1135,8 @@
         "catalogue_photo": "Catalogue photos",
         "suggestions": "Suggestions",
         "split": "Photo splitting",
-        "other": "Other"
+        "other": "Other",
+        "picture_test": "Picture tests"
       }
     },
     "outfitPieces": {
@@ -1145,6 +1146,21 @@
       "keepOne": "Keep as one",
       "added": "{count, plural, one {Added # piece} other {Added # pieces}}",
       "failed": "Could not add the pieces. Try again."
+    },
+    "pictureTest": {
+      "menu": "Compare picture models",
+      "title": "Compare pictures",
+      "working": "Making 3 pictures…",
+      "mine": "Mine",
+      "standard": "Standard",
+      "half": "Half size",
+      "lite": "Lite",
+      "use": "Use",
+      "noPicture": "No picture",
+      "saved": "New photo saved",
+      "failed": "That didn’t work. Try again.",
+      "aiDisabled": "AI pictures are not switched on.",
+      "overLimit": "This month’s AI limit is reached."
     }
   }
 }

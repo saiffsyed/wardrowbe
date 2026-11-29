@@ -95,13 +95,31 @@ The photo may show a person wearing it, or other clothes as well. Make the catal
 
 async def generate(photo: Path, piece: str | None = None) -> bytes:
     """The catalogue version of a photo (of the named piece, when given), as JPEG bytes."""
+    picture, _ = await generate_with(photo, piece)
+    return picture
+
+
+async def generate_with(
+    photo: Path,
+    piece: str | None = None,
+    *,
+    model: str | None = None,
+    size: str | None = None,
+    feature: str = "catalogue_photo",
+) -> tuple[bytes, int | None]:
+    """(JPEG bytes, cost in millionths of a dollar) with a chosen picture model and size
+    ("512" for half size; Google's default is 1K)."""
+    model = model or image_model()
     with Image.open(photo) as source:
         payload = base64.b64encode(_jpeg(source, INPUT_PX)).decode("ascii")
+    config: dict = {"responseModalities": ["TEXT", "IMAGE"]}
+    if size:
+        config["imageConfig"] = {"imageSize": size}
     settings = get_settings()
     async with httpx.AsyncClient(timeout=httpx.Timeout(120.0, connect=10.0)) as client:
         try:
             response = await client.post(
-                f"{GEMINI_NATIVE}/models/{image_model()}:generateContent",
+                f"{GEMINI_NATIVE}/models/{model}:generateContent",
                 headers={"x-goog-api-key": settings.ai_api_key or ""},
                 json={
                     "contents": [
@@ -113,20 +131,44 @@ async def generate(photo: Path, piece: str | None = None) -> bytes:
                             ],
                         }
                     ],
-                    "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]},
+                    "generationConfig": config,
                 },
             )
             response.raise_for_status()
         except httpx.HTTPError as e:
             raise CatalogueError(str(e)) from e
     data = response.json()
-    await ai_usage.record("catalogue_photo", image_model(), ai_usage.tokens_from_gemini(data))
+    tokens = ai_usage.tokens_from_gemini(data)
+    await ai_usage.record(feature, model, tokens)
+    cost = ai_usage.cost_micro_usd(model, *tokens) if tokens else None
     raw = picture_from_answer(data)
     try:
         with Image.open(io.BytesIO(raw)) as picture:
-            return _jpeg(picture, 2048, 92)
+            return _jpeg(picture, 2048, 92), cost
     except Exception as e:
         raise CatalogueError("unreadable picture") from e
+
+
+async def lite_image_model() -> str | None:
+    """A cheaper "Lite" picture model this key can use, if Google offers one."""
+    settings = get_settings()
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(20.0, connect=10.0)) as client:
+            response = await client.get(
+                f"{GEMINI_NATIVE}/models",
+                headers={"x-goog-api-key": settings.ai_api_key or ""},
+                params={"pageSize": 1000},
+            )
+            response.raise_for_status()
+    except httpx.HTTPError:
+        return None
+    names = [
+        str(m.get("name", "")).removeprefix("models/")
+        for m in response.json().get("models") or []
+        if isinstance(m, dict)
+    ]
+    lite = sorted(n for n in names if "image" in n and "lite" in n and n.startswith("gemini"))
+    return lite[-1] if lite else None
 
 
 # --- drafts --------------------------------------------------------------------------

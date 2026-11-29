@@ -22,6 +22,7 @@ from app.api.outfit_layouts import router as outfit_layouts_router
 from app.api.outfit_photo import router as outfit_photo_router
 from app.api.outfits import router as outfits_router
 from app.api.pairings import router as pairings_router
+from app.api.picture_test import router as picture_test_router
 from app.api.preferences import router as preferences_router
 from app.api.product_finder import router as product_finder_router
 from app.api.split import router as split_router
@@ -63,4 +64,5 @@ api_router.include_router(product_finder_router)
 api_router.include_router(catalogue_photo_router)
 api_router.include_router(ai_usage_router)
 api_router.include_router(outfit_photo_router)
+api_router.include_router(picture_test_router)
 api_router.include_router(weather_days_router)

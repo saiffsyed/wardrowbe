@@ -307,7 +307,7 @@ async def _ask_gemini(prompt: str) -> dict:
         "find_online",
         _model(),
         ai_usage.tokens_from_gemini(data),
-        extra_micro_usd=ai_usage.searches_in_gemini(data) * ai_usage.SEARCH_QUERY_MICRO_USD,
+        searches=ai_usage.searches_in_gemini(data),
     )
     return data
 

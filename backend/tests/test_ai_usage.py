@@ -116,3 +116,13 @@ async def test_other_family_members_do_not_see_it(
         "total_eur": None,
         "features": [],
     }
+
+
+def test_searches_are_included_up_to_five_thousand_a_month():
+    assert ai_usage.search_fee_micro_usd(0, 3) == 0
+    assert ai_usage.search_fee_micro_usd(4_999, 2) == 14_000
+    assert ai_usage.search_fee_micro_usd(6_000, 1) == 14_000
+
+
+def test_a_lite_picture_model_is_priced_by_its_name():
+    assert ai_usage.price_of("gemini-3.2-flash-lite-image-preview") == (0.25, 30.0)

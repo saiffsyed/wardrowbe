@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useAIUsage, type AIFeatureUse } from '@/lib/hooks/use-ai-usage';
 
-const FEATURE_KEYS = ['tagging', 'labels', 'find_online', 'catalogue_photo', 'suggestions', 'split', 'other'];
+const FEATURE_KEYS = ['tagging', 'labels', 'find_online', 'catalogue_photo', 'picture_test', 'suggestions', 'split', 'other'];
 
 function euros(amount: number, locale: string, small = false) {
   return new Intl.NumberFormat(locale, {
