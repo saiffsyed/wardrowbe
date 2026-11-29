@@ -67,7 +67,7 @@ async def make_catalogue_photo(
     if not photo.exists():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Item has no photo")
     try:
-        picture = await catalogue_photo.generate(photo)
+        picture = await catalogue_photo.generate(photo, catalogue_photo.piece_of(item))
     except catalogue_photo.CatalogueError:
         return answer("failed")
     await ai_spend.record(db, ai_spend.CATALOGUE_PHOTO_CENTS)

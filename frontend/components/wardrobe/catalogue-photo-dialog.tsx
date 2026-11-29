@@ -1,7 +1,7 @@
 'use client';
 
 import { Loader2, Sparkles } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -21,15 +21,10 @@ interface CataloguePhotoDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-function euros(cents: number, locale: string) {
-  return new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(cents / 100);
-}
-
 // Makes a clean shop-style picture of the item and shows it beside the own photo. Nothing changes
 // until "Use the new photo"; "Keep mine" drops the draft.
 export function CataloguePhotoDialog({ item, open, onOpenChange }: CataloguePhotoDialogProps) {
   const t = useTranslations('wardrobe.closet.cataloguePhoto');
-  const locale = useLocale();
   const make = useMakeCataloguePhoto();
   const use = useUseCataloguePhoto();
   const drop = useDropCataloguePhoto();
@@ -148,9 +143,6 @@ export function CataloguePhotoDialog({ item, open, onOpenChange }: CataloguePhot
                 </figure>
               ))}
             </div>
-            <p className="text-center text-xs text-muted-foreground">
-              {t('spent', { spent: euros(draft.spent_cents, locale), limit: euros(draft.limit_cents, locale) })}
-            </p>
             <Button type="button" className="w-full" disabled={use.isPending} onClick={useIt}>
               {use.isPending && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />}
               {t('useNew')}

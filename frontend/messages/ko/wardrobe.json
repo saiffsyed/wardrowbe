@@ -1093,7 +1093,6 @@
       "working": "정리하는 중…",
       "before": "전",
       "after": "후",
-      "spent": "이번 달 {limit} 중 {spent}",
       "useNew": "새 사진 사용",
       "tryAgain": "다시 시도",
       "keepMine": "내 사진 유지",

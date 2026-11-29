@@ -72,8 +72,29 @@ def picture_from_answer(answer: dict) -> bytes:
     raise CatalogueError("no picture in the answer")
 
 
-async def generate(photo: Path) -> bytes:
-    """The catalogue version of a photo, as JPEG bytes."""
+def piece_of(item) -> str:
+    """Which garment the picture is of, in words: the photo may show a person or more clothes."""
+    kind = (item.subtype or item.type or "").replace("_", " ").replace("-", " ").strip()
+    words = [w for w in (item.primary_color, kind) if w]
+    name = (item.name or "").strip()
+    if name and name.lower() not in " ".join(words).lower():
+        words.append(f'("{name}")')
+    return " ".join(words) or "garment"
+
+
+def prompt_for(piece: str | None) -> str:
+    if not piece:
+        return PROMPT
+    return (
+        PROMPT
+        + f"""
+
+The photo may show a person wearing it, or other clothes as well. Make the catalogue photo of ONLY this piece: the {piece}. Leave out the person and every other garment."""
+    )
+
+
+async def generate(photo: Path, piece: str | None = None) -> bytes:
+    """The catalogue version of a photo (of the named piece, when given), as JPEG bytes."""
     with Image.open(photo) as source:
         payload = base64.b64encode(_jpeg(source, INPUT_PX)).decode("ascii")
     settings = get_settings()
@@ -88,7 +109,7 @@ async def generate(photo: Path) -> bytes:
                             "role": "user",
                             "parts": [
                                 {"inline_data": {"mime_type": "image/jpeg", "data": payload}},
-                                {"text": PROMPT},
+                                {"text": prompt_for(piece)},
                             ],
                         }
                     ],

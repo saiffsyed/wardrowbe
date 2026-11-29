@@ -168,3 +168,14 @@ async def test_a_draft_id_from_elsewhere_is_refused(
         f"{ITEMS}/{item.id}/catalogue-photo/..%2F..%2Fetc/use", headers=auth_headers
     )
     assert used.status_code == 404
+
+
+def test_the_picture_is_of_the_item_and_nothing_else():
+    from types import SimpleNamespace
+
+    polo = SimpleNamespace(type="polo", subtype=None, primary_color="maroon", name="Polo")
+    assert catalogue_photo.piece_of(polo) == "maroon polo"
+    prompt = catalogue_photo.prompt_for(catalogue_photo.piece_of(polo))
+    assert "ONLY this piece: the maroon polo" in prompt
+    named = SimpleNamespace(type="pants", subtype=None, primary_color=None, name="Cargo jeans")
+    assert catalogue_photo.piece_of(named) == 'pants ("Cargo jeans")'
