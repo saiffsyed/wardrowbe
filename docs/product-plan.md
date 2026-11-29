@@ -165,6 +165,11 @@ piece** (no floating select button; while selecting, a tap ticks or unticks; the
 shows only then). **The category chips left the wardrobe screen** (28 Nov, Saiff): the
 categories are a "Category" choice at the top of the filter panel (groups, with their
 smaller categories set in under them; empty ones left out) and count on the filter button.
+**Photos and Undo** (29 Nov, Saiff): an item's photos swipe; once a shop or catalogue photo
+is among them each is labelled Catalogue / Shop / Mine; ⋯ on the photo has Make main and
+Delete (the main one too, the next takes its place). Every delete (photos, clothes, looks,
+collections, label photos) happens at once with **5 seconds to Undo**, no "Are you sure?"
+pop-ups. The item screen shows whole clothes (no square crop) and no longer slides sideways.
 
 ### Planning and suggestions
 - AI suggestions using city weather, humidity and fair rotation of the wardrobe.

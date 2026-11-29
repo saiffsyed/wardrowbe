@@ -155,6 +155,11 @@ Upstream remote: `https://github.com/Anyesh/wardrowbe`.
   `components/wardrobe/catalogue-photo-dialog.tsx`, `lib/hooks/use-catalogue-photo.ts`, opened
   from the item's ⋯ menu and from the finder's "None of these". New main photos (shop or
   catalogue) keep no background-removal backup, so making the own photo main again is safe.
+- Deleting with Undo: `frontend/lib/undo.ts` (`deleteWithUndo`: hide now, send after 5 s, Undo
+  restores; `dropFromCaches`), wrappers for clothes / looks / collections in
+  `lib/hooks/use-undo-delete.ts`. Item photos (swipe, labels from `tags.photo_sources` written by
+  `photo_swap.replace_main_photo(source=…)`, ⋯ Make main / Delete): `components/wardrobe/item-photos.tsx`.
+  `components/ui/dialog.tsx` ignores taps on toasts so Undo works over a dialog.
 - Selecting clothes: press and hold a piece (`components/wardrobe/press-to-select.tsx`, wrapping
   each tile in the wardrobe page); the bulk bar is hidden on phones until something is selected.
 - Item details the user owns go in the `clothing_items.tags` JSON (`USER_TAG_KEYS` in
