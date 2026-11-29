@@ -76,7 +76,8 @@ Upstream remote: `https://github.com/Anyesh/wardrowbe`.
   off that, and `a3d9f5b1c7e8_add_start_screen` off that, and `b4e0a6c2d8f9_add_stays` off
   that, and `c5f1b7d3e9a0_add_outfit_layouts` off that, and
   `d6a2c8e4f0b1_add_dressing_room_settings` off that, and `e7b3d9f5a1c2_add_item_laundry` off
-  that, and `f8c4e0a6b2d3_add_couple_settings` off that, and `a9e5f1b3c7d0_add_ai_spend` off that. After merging
+  that, and `f8c4e0a6b2d3_add_couple_settings` off that, and `a9e5f1b3c7d0_add_ai_spend` off that, and
+  `b0f6a2c4d8e1_add_ai_usage` off that. After merging
   upstream migrations, re-parent the first of ours onto the new head.
 - Wardrobe tabs and collections: tab switch `frontend/components/wardrobe/wardrobe-tabs.tsx`
   (URL `?tab=lookbook|collections`, read in `app/dashboard/wardrobe/page.tsx`),
@@ -160,6 +161,11 @@ Upstream remote: `https://github.com/Anyesh/wardrowbe`.
   `lib/hooks/use-undo-delete.ts`. Item photos (swipe, labels from `tags.photo_sources` written by
   `photo_swap.replace_main_photo(source=…)`, ⋯ Make main / Delete): `components/wardrobe/item-photos.tsx`.
   `components/ui/dialog.tsx` ignores taps on toasts so Undo works over a dialog.
+- AI spend: every AI answer's tokens are written to table `ai_usage` (migration `b0f6a2c4d8e1`, off
+  `a9e5f1b3c7d0`) by `backend/app/services/ai_usage.py` (prices, feature names; hooked into
+  upstream `ai_service.py` at two places and into our finder / catalogue calls; off in tests via
+  `AI_USAGE_LOG=false`). API `GET /ai/usage` (`backend/app/api/ai_usage.py`, owner only);
+  screen `components/wardrobe/ai-spend-screen.tsx`, route `app/dashboard/more/ai-spend`.
 - Selecting clothes: press and hold a piece (`components/wardrobe/press-to-select.tsx`, wrapping
   each tile in the wardrobe page); the bulk bar is hidden on phones until something is selected.
 - Item details the user owns go in the `clothing_items.tags` JSON (`USER_TAG_KEYS` in

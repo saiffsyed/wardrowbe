@@ -625,6 +625,9 @@
         "laundry": {
           "title": "洗濯",
           "hint": "洗濯とクリーニング"
+        },
+        "aiSpend": {
+          "title": "AIの費用"
         }
       }
     },
@@ -1116,6 +1119,25 @@
       "photoNumber": "写真 {number}",
       "add": "写真を追加",
       "failed": "うまくいきませんでした。もう一度お試しください。"
+    },
+    "aiSpend": {
+      "title": "AIの費用",
+      "older": "前の月",
+      "newer": "次の月",
+      "ofLimit": "上限 {limit}",
+      "nothing": "今月はまだありません",
+      "uses": "{count, plural, other {#回}}",
+      "each": "1回 {cost}",
+      "unpriced": "{count, plural, other {価格不明 #回}}",
+      "features": {
+        "tagging": "新しい服",
+        "labels": "タグの読み取り",
+        "find_online": "オンラインで探す",
+        "catalogue_photo": "カタログ写真",
+        "suggestions": "提案",
+        "split": "写真の分割",
+        "other": "その他"
+      }
     }
   }
 }

@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter
 
+from app.api.ai_usage import router as ai_usage_router
 from app.api.analytics import router as analytics_router
 from app.api.auth import router as auth_router
 from app.api.catalogue_photo import router as catalogue_photo_router
@@ -59,4 +60,5 @@ api_router.include_router(laundry_router)
 api_router.include_router(couple_router)
 api_router.include_router(product_finder_router)
 api_router.include_router(catalogue_photo_router)
+api_router.include_router(ai_usage_router)
 api_router.include_router(weather_days_router)

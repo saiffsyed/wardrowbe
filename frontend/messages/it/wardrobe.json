@@ -625,6 +625,9 @@
         "laundry": {
           "title": "Bucato",
           "hint": "Lavatrice e lavanderia"
+        },
+        "aiSpend": {
+          "title": "Spesa IA"
         }
       }
     },
@@ -1116,6 +1119,25 @@
       "photoNumber": "Foto {number}",
       "add": "Aggiungi una foto",
       "failed": "Non ha funzionato. Riprova."
+    },
+    "aiSpend": {
+      "title": "Spesa IA",
+      "older": "Mese precedente",
+      "newer": "Mese successivo",
+      "ofLimit": "su {limit}",
+      "nothing": "Ancora niente questo mese",
+      "uses": "{count, plural, one {# uso} other {# usi}}",
+      "each": "{cost} ciascuno",
+      "unpriced": "{count, plural, one {# uso senza prezzo noto} other {# usi senza prezzo noto}}",
+      "features": {
+        "tagging": "Nuovi capi",
+        "labels": "Etichette lette",
+        "find_online": "Trova online",
+        "catalogue_photo": "Foto catalogo",
+        "suggestions": "Suggerimenti",
+        "split": "Divisione foto",
+        "other": "Altro"
+      }
     }
   }
 }

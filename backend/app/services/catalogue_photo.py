@@ -17,6 +17,7 @@ import httpx
 from PIL import Image
 
 from app.config import get_settings
+from app.services import ai_usage
 from app.services.image_service import ImageService
 from app.services.product_finder import GEMINI_HOST, GEMINI_NATIVE
 
@@ -97,7 +98,9 @@ async def generate(photo: Path) -> bytes:
             response.raise_for_status()
         except httpx.HTTPError as e:
             raise CatalogueError(str(e)) from e
-    raw = picture_from_answer(response.json())
+    data = response.json()
+    await ai_usage.record("catalogue_photo", image_model(), ai_usage.tokens_from_gemini(data))
+    raw = picture_from_answer(data)
     try:
         with Image.open(io.BytesIO(raw)) as picture:
             return _jpeg(picture, 2048, 92)

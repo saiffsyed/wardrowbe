@@ -625,6 +625,9 @@
         "laundry": {
           "title": "洗衣",
           "hint": "水洗和干洗"
+        },
+        "aiSpend": {
+          "title": "AI 花费"
         }
       }
     },
@@ -1116,6 +1119,25 @@
       "photoNumber": "照片 {number}",
       "add": "添加照片",
       "failed": "没有成功，请重试。"
+    },
+    "aiSpend": {
+      "title": "AI 花费",
+      "older": "上个月",
+      "newer": "下个月",
+      "ofLimit": "上限 {limit}",
+      "nothing": "本月暂无",
+      "uses": "{count, plural, other {# 次}}",
+      "each": "每次 {cost}",
+      "unpriced": "{count, plural, other {# 次价格未知}}",
+      "features": {
+        "tagging": "新衣物",
+        "labels": "标签扫描",
+        "find_online": "在线查找",
+        "catalogue_photo": "目录图",
+        "suggestions": "建议",
+        "split": "拆分照片",
+        "other": "其他"
+      }
     }
   }
 }

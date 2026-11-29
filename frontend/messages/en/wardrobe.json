@@ -625,6 +625,9 @@
         "laundry": {
           "title": "Laundry",
           "hint": "Wash and dry cleaning"
+        },
+        "aiSpend": {
+          "title": "AI spend"
         }
       }
     },
@@ -1116,6 +1119,25 @@
       "photoNumber": "Photo {number}",
       "add": "Add a photo",
       "failed": "That didn’t work. Try again."
+    },
+    "aiSpend": {
+      "title": "AI spend",
+      "older": "Earlier month",
+      "newer": "Later month",
+      "ofLimit": "of {limit}",
+      "nothing": "Nothing yet this month",
+      "uses": "{count, plural, one {# use} other {# uses}}",
+      "each": "{cost} each",
+      "unpriced": "{count, plural, one {# use without a known price} other {# uses without a known price}}",
+      "features": {
+        "tagging": "New clothes",
+        "labels": "Label scans",
+        "find_online": "Find online",
+        "catalogue_photo": "Catalogue photos",
+        "suggestions": "Suggestions",
+        "split": "Photo splitting",
+        "other": "Other"
+      }
     }
   }
 }

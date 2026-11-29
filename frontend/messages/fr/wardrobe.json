@@ -625,6 +625,9 @@
         "laundry": {
           "title": "Linge",
           "hint": "Lavage et pressing"
+        },
+        "aiSpend": {
+          "title": "Dépenses IA"
         }
       }
     },
@@ -1116,6 +1119,25 @@
       "photoNumber": "Photo {number}",
       "add": "Ajouter une photo",
       "failed": "Ça n’a pas marché. Réessayez."
+    },
+    "aiSpend": {
+      "title": "Dépenses IA",
+      "older": "Mois précédent",
+      "newer": "Mois suivant",
+      "ofLimit": "sur {limit}",
+      "nothing": "Rien encore ce mois-ci",
+      "uses": "{count, plural, one {# utilisation} other {# utilisations}}",
+      "each": "{cost} chacune",
+      "unpriced": "{count, plural, one {# utilisation sans prix connu} other {# utilisations sans prix connu}}",
+      "features": {
+        "tagging": "Nouveaux vêtements",
+        "labels": "Étiquettes scannées",
+        "find_online": "Trouver en ligne",
+        "catalogue_photo": "Photos catalogue",
+        "suggestions": "Suggestions",
+        "split": "Découpe de photos",
+        "other": "Autre"
+      }
     }
   }
 }

@@ -140,6 +140,13 @@ Three main areas: **Wardrobe** (tabs Clothes / Lookbook / Collections), **Outfit
   an occasional **"Best quality"** button that uses **Nano Banana Pro** (about $0.134).
 - **Understanding** (label reader, tagging new clothes, suggestions): **Gemini Flash**,
   pennies a month.
+- **AI spend screen** (built 29 Nov, preview; Saiff's idea): More → AI spend, **only the owner**
+  (family admin) sees it. The app writes down every AI request's tokens by feature and model
+  and prices them (prices in `backend/app/services/ai_usage.py`, overridable with `AI_PRICES`);
+  the screen shows the month against the €10 limit and per feature: uses, cost, cost per use.
+  **Next, after ~2 weeks of real use:** re-run some real requests on a cheaper model (Flash-Lite)
+  and show both answers side by side; Saiff decides **per feature** whether to switch. The aim is
+  to optimise where a cheaper model does as well, not to move to the cheapest.
 - Expected use 20–100 try-ons a month; **spending limit €10 a month**, set both in the
   Google account and in the app (the app stops at the limit). Prices from comparison sites
   in Nov 2026; check Google's own price page before going live.

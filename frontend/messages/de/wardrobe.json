@@ -625,6 +625,9 @@
         "laundry": {
           "title": "Wäsche",
           "hint": "Waschen und Reinigung"
+        },
+        "aiSpend": {
+          "title": "KI-Kosten"
         }
       }
     },
@@ -1116,6 +1119,25 @@
       "photoNumber": "Foto {number}",
       "add": "Foto hinzufügen",
       "failed": "Das hat nicht geklappt. Bitte erneut versuchen."
+    },
+    "aiSpend": {
+      "title": "KI-Kosten",
+      "older": "Früherer Monat",
+      "newer": "Späterer Monat",
+      "ofLimit": "von {limit}",
+      "nothing": "Diesen Monat noch nichts",
+      "uses": "{count, plural, one {# Nutzung} other {# Nutzungen}}",
+      "each": "je {cost}",
+      "unpriced": "{count, plural, one {# Nutzung ohne bekannten Preis} other {# Nutzungen ohne bekannten Preis}}",
+      "features": {
+        "tagging": "Neue Kleidung",
+        "labels": "Etiketten-Scans",
+        "find_online": "Online finden",
+        "catalogue_photo": "Katalogfotos",
+        "suggestions": "Vorschläge",
+        "split": "Fotos aufteilen",
+        "other": "Sonstiges"
+      }
     }
   }
 }

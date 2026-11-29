@@ -625,6 +625,9 @@
         "laundry": {
           "title": "세탁",
           "hint": "세탁과 드라이클리닝"
+        },
+        "aiSpend": {
+          "title": "AI 비용"
         }
       }
     },
@@ -1116,6 +1119,25 @@
       "photoNumber": "사진 {number}",
       "add": "사진 추가",
       "failed": "잘 안 됐어요. 다시 시도해 주세요."
+    },
+    "aiSpend": {
+      "title": "AI 비용",
+      "older": "이전 달",
+      "newer": "다음 달",
+      "ofLimit": "한도 {limit}",
+      "nothing": "이번 달은 아직 없어요",
+      "uses": "{count, plural, other {#회}}",
+      "each": "회당 {cost}",
+      "unpriced": "{count, plural, other {가격 미상 #회}}",
+      "features": {
+        "tagging": "새 옷",
+        "labels": "라벨 스캔",
+        "find_online": "온라인에서 찾기",
+        "catalogue_photo": "카탈로그 사진",
+        "suggestions": "추천",
+        "split": "사진 나누기",
+        "other": "기타"
+      }
     }
   }
 }

@@ -19,6 +19,7 @@ import httpx
 from PIL import Image
 
 from app.config import get_settings
+from app.services import ai_usage
 from app.utils.safe_fetch import FetchRefused, fetch
 
 logger = logging.getLogger(__name__)
@@ -301,7 +302,14 @@ async def _ask_gemini(prompt: str) -> dict:
             },
         )
         response.raise_for_status()
-        return response.json()
+        data = response.json()
+    await ai_usage.record(
+        "find_online",
+        _model(),
+        ai_usage.tokens_from_gemini(data),
+        extra_micro_usd=ai_usage.searches_in_gemini(data) * ai_usage.SEARCH_QUERY_MICRO_USD,
+    )
+    return data
 
 
 async def search(

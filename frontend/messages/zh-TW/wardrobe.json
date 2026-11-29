@@ -625,6 +625,9 @@
         "laundry": {
           "title": "洗衣",
           "hint": "水洗和乾洗"
+        },
+        "aiSpend": {
+          "title": "AI 花費"
         }
       }
     },
@@ -1116,6 +1119,25 @@
       "photoNumber": "照片 {number}",
       "add": "新增照片",
       "failed": "沒有成功，請再試一次。"
+    },
+    "aiSpend": {
+      "title": "AI 花費",
+      "older": "上個月",
+      "newer": "下個月",
+      "ofLimit": "上限 {limit}",
+      "nothing": "本月尚無",
+      "uses": "{count, plural, other {# 次}}",
+      "each": "每次 {cost}",
+      "unpriced": "{count, plural, other {# 次價格未知}}",
+      "features": {
+        "tagging": "新衣物",
+        "labels": "標籤掃描",
+        "find_online": "線上查找",
+        "catalogue_photo": "型錄圖",
+        "suggestions": "建議",
+        "split": "拆分照片",
+        "other": "其他"
+      }
     }
   }
 }

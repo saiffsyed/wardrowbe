@@ -8,6 +8,7 @@ vi.mock('@/lib/hooks/use-laundry', () => ({
   useLaundryStates: () => ({ data: new Map() }),
   useMoveLaundry: () => ({ mutate: vi.fn(), isPending: false }),
 }))
+vi.mock('@/lib/hooks/use-ai-usage', () => ({ useAIUsage: () => ({ data: undefined }) }))
 vi.mock('@/lib/hooks/use-homes', () => ({ useHomes: () => ({ data: [] }) }))
 vi.mock('@/lib/hooks/use-auth', () => ({
   useAuth: () => ({ user: { display_name: 'Saiff', email: 'saiff@example.com' } }),

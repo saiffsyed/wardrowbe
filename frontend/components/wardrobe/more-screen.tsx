@@ -5,6 +5,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   BarChart3,
   Bell,
+  CircleDollarSign,
   ChevronRight,
   History,
   Home as HomeIcon,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useAIUsage } from '@/lib/hooks/use-ai-usage';
 import { useAuth } from '@/lib/hooks/use-auth';
 import { MORE_HREF } from '@/lib/more-routes';
 import { LaundryCount } from './laundry';
@@ -53,6 +55,9 @@ const SETTINGS: Entry[] = [
   { key: 'account', href: `${MORE_HREF}/account`, icon: UserRound },
 ];
 
+// Only for the household's owner (the server says who that is).
+const AI_SPEND: Entry = { key: 'aiSpend', href: `${MORE_HREF}/ai-spend`, icon: CircleDollarSign };
+
 function initialsOf(name?: string | null) {
   if (!name) return '?';
   return name
@@ -69,6 +74,8 @@ export function MoreScreen() {
   const t = useTranslations('wardrobe.closet.more');
   const tNav = useTranslations('nav');
   const { user } = useAuth();
+  const { data: aiUsage } = useAIUsage();
+  const settings = aiUsage?.allowed ? [...SETTINGS.slice(0, -1), AI_SPEND, SETTINGS[SETTINGS.length - 1]] : SETTINGS;
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -116,7 +123,7 @@ export function MoreScreen() {
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t('settings')}</h2>
         <ul className="divide-y overflow-hidden rounded-2xl border bg-card">
-          {SETTINGS.map(({ key, href, icon: Icon }) => (
+          {settings.map(({ key, href, icon: Icon }) => (
             <li key={key}>
               <Link
                 href={href}

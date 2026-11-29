@@ -10,6 +10,8 @@ os.environ["STORAGE_PATH"] = "/tmp/wardrobe_test"
 # Off for the suite: it would run a real model on every item a test creates. The tests that
 # cover it turn it on themselves.
 os.environ["AUTO_REMOVE_BACKGROUND"] = "false"
+# Ours: the AI usage log writes through its own session; tests check it directly.
+os.environ["AI_USAGE_LOG"] = "false"
 os.environ.pop("OIDC_ISSUER_URL", None)
 os.environ.pop("OIDC_CLIENT_ID", None)
 os.environ.pop("OIDC_CLIENT_SECRET", None)
