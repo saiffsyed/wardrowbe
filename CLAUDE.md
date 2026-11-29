@@ -166,6 +166,10 @@ Upstream remote: `https://github.com/Anyesh/wardrowbe`.
   upstream `ai_service.py` at two places and into our finder / catalogue calls; off in tests via
   `AI_USAGE_LOG=false`). API `GET /ai/usage` (`backend/app/api/ai_usage.py`, owner only);
   screen `components/wardrobe/ai-spend-screen.tsx`, route `app/dashboard/more/ai-spend`.
+- Outfit photo on add: after a single add, `components/wardrobe/outfit-pieces.tsx` runs upstream's
+  garment detection; with 2+ pieces it offers `POST /items/{id}/outfit-pieces`
+  (`backend/app/api/outfit_photo.py`: crops become items, whole photo kept as an extra, original
+  archived, catalogue photos made in a background task after tagging). Hook `lib/hooks/use-outfit-pieces.ts`.
 - Selecting clothes: press and hold a piece (`components/wardrobe/press-to-select.tsx`, wrapping
   each tile in the wardrobe page); the bulk bar is hidden on phones until something is selected.
 - Item details the user owns go in the `clothing_items.tags` JSON (`USER_TAG_KEYS` in

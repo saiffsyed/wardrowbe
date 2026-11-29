@@ -1137,6 +1137,14 @@
         "split": "写真の分割",
         "other": "その他"
       }
+    },
+    "outfitPieces": {
+      "title": "{count}点見つかりました",
+      "catalogue": "カタログ写真",
+      "add": "{count, plural, other {#点を追加}}",
+      "keepOne": "1点のままにする",
+      "added": "{count, plural, other {#点を追加しました}}",
+      "failed": "追加できませんでした。もう一度お試しください。"
     }
   }
 }

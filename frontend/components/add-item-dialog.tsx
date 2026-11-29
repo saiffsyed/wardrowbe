@@ -44,6 +44,7 @@ import { useAiUiEnabled } from '@/lib/hooks/use-features';
 import { LabelPhotoPicker } from '@/components/wardrobe/label-photo-picker';
 import { CUSTOM_KIND_PREFIX, useCustomKinds } from '@/lib/hooks/use-wardrobe-categories';
 import { LabelScanDialog } from '@/components/wardrobe/label-scan-dialog';
+import { OutfitPiecesCheck } from '@/components/wardrobe/outfit-pieces';
 import type { Item } from '@/lib/types';
 
 interface AddItemDialogProps {
@@ -76,6 +77,8 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
   // Label photos chosen with the item, read once the item exists.
   const [labelFiles, setLabelFiles] = useState<File[]>([]);
   const [labelScan, setLabelScan] = useState<{ item: Item; files: File[] } | null>(null);
+  // Ours: a photo with several garments in it is offered as one item per piece.
+  const [outfitCheck, setOutfitCheck] = useState<Item | null>(null);
 
   // Bulk upload state
   const [bulkFiles, setBulkFiles] = useState<FileWithPreview[]>([]);
@@ -159,6 +162,7 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
     try {
       const created: Item = await createItem.mutateAsync(formData);
       if (labelFiles.length) setLabelScan({ item: created, files: labelFiles });
+      else setOutfitCheck(created);
       handleClose();
     } catch (error) {
       console.error('Failed to create item:', error);
@@ -630,6 +634,7 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
       </AlertDialogContent>
     </AlertDialog>
 
+    {outfitCheck && <OutfitPiecesCheck item={outfitCheck} onDone={() => setOutfitCheck(null)} />}
     {labelScan && (
       <LabelScanDialog
         item={labelScan.item}

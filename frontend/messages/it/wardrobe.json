@@ -1137,6 +1137,14 @@
         "split": "Divisione foto",
         "other": "Altro"
       }
+    },
+    "outfitPieces": {
+      "title": "Trovati {count} capi",
+      "catalogue": "Foto catalogo",
+      "add": "{count, plural, one {Aggiungi # capo} other {Aggiungi # capi}}",
+      "keepOne": "Tieni come uno",
+      "added": "{count, plural, one {# capo aggiunto} other {# capi aggiunti}}",
+      "failed": "Impossibile aggiungere i capi. Riprova."
     }
   }
 }

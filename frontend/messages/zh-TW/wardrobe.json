@@ -1137,6 +1137,14 @@
         "split": "拆分照片",
         "other": "其他"
       }
+    },
+    "outfitPieces": {
+      "title": "找到 {count} 件",
+      "catalogue": "型錄圖",
+      "add": "{count, plural, other {新增 # 件}}",
+      "keepOne": "保留為一件",
+      "added": "{count, plural, other {已新增 # 件}}",
+      "failed": "無法新增，請再試一次。"
     }
   }
 }

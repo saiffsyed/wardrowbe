@@ -1137,6 +1137,14 @@
         "split": "Fotos aufteilen",
         "other": "Sonstiges"
       }
+    },
+    "outfitPieces": {
+      "title": "{count} Teile gefunden",
+      "catalogue": "Katalogfotos",
+      "add": "{count, plural, one {# Teil hinzufügen} other {# Teile hinzufügen}}",
+      "keepOne": "Als eins behalten",
+      "added": "{count, plural, one {# Teil hinzugefügt} other {# Teile hinzugefügt}}",
+      "failed": "Die Teile konnten nicht hinzugefügt werden. Bitte erneut versuchen."
     }
   }
 }

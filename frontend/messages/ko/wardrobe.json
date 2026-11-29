@@ -1137,6 +1137,14 @@
         "split": "사진 나누기",
         "other": "기타"
       }
+    },
+    "outfitPieces": {
+      "title": "{count}개를 찾았어요",
+      "catalogue": "카탈로그 사진",
+      "add": "{count, plural, other {#개 추가}}",
+      "keepOne": "하나로 두기",
+      "added": "{count, plural, other {#개를 추가했어요}}",
+      "failed": "추가하지 못했어요. 다시 시도해 주세요."
     }
   }
 }

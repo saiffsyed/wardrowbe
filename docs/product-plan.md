@@ -178,6 +178,14 @@ Delete (the main one too, the next takes its place). Every delete (photos, cloth
 collections, label photos) happens at once with **5 seconds to Undo**, no "Are you sure?"
 pop-ups. The item screen shows whole clothes (no square crop) and no longer slides sideways.
 
+**Outfit photo on add** (29 Nov, Saiff): adding a photo that shows several garments (a mirror
+selfie) asks "Found 2 pieces" with each piece ticked and **Catalogue photos** on (switchable);
+"Add 2 pieces" makes one item per piece (its crop as the photo, kind and colour from the
+detection, same home, the whole photo kept beside it as "Mine"), archives the original, and
+makes a catalogue photo of each piece in the background, within the monthly limit. "Keep as
+one" leaves it. The catalogue photo is always of the item's own piece (its colour, kind and
+name are given to the AI). The € line left the catalogue photo screen (it is under AI spend).
+
 ### Planning and suggestions
 - AI suggestions using city weather, humidity and fair rotation of the wardrobe.
 - Google Calendar sync and couple coordination.

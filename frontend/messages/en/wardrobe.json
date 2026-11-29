@@ -1137,6 +1137,14 @@
         "split": "Photo splitting",
         "other": "Other"
       }
+    },
+    "outfitPieces": {
+      "title": "Found {count} pieces",
+      "catalogue": "Catalogue photos",
+      "add": "{count, plural, one {Add # piece} other {Add # pieces}}",
+      "keepOne": "Keep as one",
+      "added": "{count, plural, one {Added # piece} other {Added # pieces}}",
+      "failed": "Could not add the pieces. Try again."
     }
   }
 }
