@@ -83,7 +83,7 @@ function WeatherCard() {
             {t('weather.locationNotSet')}
           </p>
           <Button size="sm" variant="outline" asChild>
-            <Link href="/dashboard/settings">{t('weather.setLocation')}</Link>
+            <Link href="/dashboard/more/homes">{t('weather.setLocation')}</Link>
           </Button>
         </CardContent>
       </Card>
@@ -222,7 +222,7 @@ function PendingOutfitsCard() {
                       src={item.thumbnail_url}
                       alt={item.name || typeLabel(item.type)}
                       fill
-                      className="object-cover"
+                      className="object-contain"
                       sizes="40px"
                     />
                   ) : (

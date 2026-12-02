@@ -13,6 +13,7 @@ from PIL import Image, ImageOps
 from pydantic import BaseModel
 
 from app.config import get_settings
+from app.services import ai_usage
 from app.services.garment_detector import DETECTION_EXAMPLE, DetectedGarment, parse_detection
 from app.utils.garment_vocabulary import (
     COLORS,
@@ -469,6 +470,11 @@ class AIService:
                         response.raise_for_status()
 
                         data = response.json()
+                        await ai_usage.record(  # ours: cost per feature
+                            ai_usage.feature_for_task(task_name),
+                            str(data.get("model") or model) if isinstance(data, dict) else model,
+                            ai_usage.tokens_from_openai(data),
+                        )
                         provider_error = _provider_error_message(data)
                         if provider_error is not None:
                             if use_logprobs and _message_rejects_logprobs(provider_error):
@@ -787,6 +793,13 @@ class AIService:
                         response.raise_for_status()
 
                         data = response.json()
+                        await ai_usage.record(  # ours: cost per feature
+                            "suggestions",
+                            str(data.get("model") or endpoint.text_model)
+                            if isinstance(data, dict)
+                            else endpoint.text_model,
+                            ai_usage.tokens_from_openai(data),
+                        )
                         provider_error = _provider_error_message(data)
                         if provider_error is not None:
                             if use_reasoning_effort and _message_rejects_reasoning_effort(

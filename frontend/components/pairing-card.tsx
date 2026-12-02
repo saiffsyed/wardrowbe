@@ -79,7 +79,7 @@ export function PairingCard({ pairing, onFeedback, onPreview }: PairingCardProps
                     src={pairing.source_item.thumbnail_url}
                     alt={pairing.source_item.name || pairing.source_item.type}
                     fill
-                    className="object-cover"
+                    className="object-contain"
                     sizes="48px"
                   />
                 ) : (
@@ -118,7 +118,7 @@ export function PairingCard({ pairing, onFeedback, onPreview }: PairingCardProps
                   src={item.thumbnail_url}
                   alt={item.name || typeLabel(item.type)}
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   sizes="56px"
                 />
               ) : (

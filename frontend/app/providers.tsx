@@ -24,7 +24,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             disableTransitionOnChange
           >
             {children}
-            <Toaster richColors position="top-center" />
+            <Toaster richColors position="top-center" style={{ pointerEvents: 'auto' }} />
           </ThemeProvider>
         </QueryClientProvider>
       </AuthProvider>
