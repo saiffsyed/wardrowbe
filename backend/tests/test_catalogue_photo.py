@@ -179,3 +179,27 @@ def test_the_picture_is_of_the_item_and_nothing_else():
     assert "ONLY this piece: the maroon polo" in prompt
     named = SimpleNamespace(type="pants", subtype=None, primary_color=None, name="Cargo jeans")
     assert catalogue_photo.piece_of(named) == 'pants ("Cargo jeans")'
+
+
+def test_long_clothes_get_a_tall_frame_and_tops_a_square_one():
+    from types import SimpleNamespace
+
+    assert catalogue_photo.frame_for(SimpleNamespace(type="polo")) == "1:1"
+    assert catalogue_photo.frame_for(SimpleNamespace(type="jeans")) == "3:4"
+    assert catalogue_photo.frame_for(SimpleNamespace(type="kurta")) == "3:4"
+    assert "never touching or cut off" in catalogue_photo.prompt_for("polo")
+
+
+async def test_the_lite_picture_model_is_chosen_when_the_key_has_one(monkeypatch):
+    monkeypatch.setenv("AI_IMAGE_MODEL", "gemini-3.1-flash-image-preview")
+    catalogue_photo._lite_cache.clear()
+    with patch.object(
+        catalogue_photo, "lite_image_model", AsyncMock(return_value="gemini-x-flash-lite-image")
+    ):
+        assert await catalogue_photo.chosen_model() == "gemini-x-flash-lite-image"
+    catalogue_photo._lite_cache.clear()
+    with patch.object(catalogue_photo, "lite_image_model", AsyncMock(return_value=None)):
+        assert await catalogue_photo.chosen_model() == "gemini-3.1-flash-image-preview"
+    monkeypatch.setenv("AI_IMAGE_CHOICE", "standard")
+    assert await catalogue_photo.chosen_model() == "gemini-3.1-flash-image-preview"
+    catalogue_photo._lite_cache.clear()

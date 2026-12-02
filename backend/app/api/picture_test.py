@@ -67,6 +67,7 @@ async def picture_test(
     if not photo.exists():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Item has no photo")
     piece = catalogue_photo.piece_of(item)
+    frame = catalogue_photo.frame_for(item)
     standard = catalogue_photo.image_model()
     plans: list[tuple[Variant, str, str | None]] = [
         ("standard", standard, None),
@@ -79,7 +80,7 @@ async def picture_test(
     async def make(variant: Variant, model: str, size: str | None) -> PictureVariant:
         try:
             picture, cost = await catalogue_photo.generate_with(
-                photo, piece, model=model, size=size, feature="picture_test"
+                photo, piece, model=model, size=size, frame=frame, feature="picture_test"
             )
         except catalogue_photo.CatalogueError:
             return PictureVariant(variant=variant, model=model, status="failed")

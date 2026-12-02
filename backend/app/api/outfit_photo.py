@@ -35,6 +35,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/items", tags=["Items"])
 
 MAX_PIECES = 6
+CROP_ROOM = 0.04
 
 
 class Piece(GarmentBox):
@@ -93,13 +94,12 @@ async def outfit_pieces(
     created: list[ClothingItem] = []
     try:
         for piece in body.pieces:
+            # A little room around the detected box, so sleeves and hems are not cut off.
+            left, top = max(0.0, piece.left - CROP_ROOM), max(0.0, piece.top - CROP_ROOM)
+            right = min(1.0, piece.left + piece.width + CROP_ROOM)
+            bottom = min(1.0, piece.top + piece.height + CROP_ROOM)
             crop = await asyncio.to_thread(
-                images.crop_to_jpeg,
-                source.image_path,
-                piece.left,
-                piece.top,
-                piece.width,
-                piece.height,
+                images.crop_to_jpeg, source.image_path, left, top, right - left, bottom - top
             )
             paths = await images.process_and_store(
                 user_id=current_user.id, image_data=crop, original_filename="piece.jpg"
@@ -181,7 +181,9 @@ async def _one_catalogue_photo(db, user_id: UUID, item_id: UUID) -> None:
     photo = images.get_image_path(whole.image_path if whole else item.image_path)
     if not photo.exists():
         return
-    picture = await catalogue_photo.generate(photo, catalogue_photo.piece_of(item))
+    picture = await catalogue_photo.generate(
+        photo, catalogue_photo.piece_of(item), catalogue_photo.frame_for(item)
+    )
     await ai_spend.record(db, ai_spend.CATALOGUE_PHOTO_CENTS)
     crop = {
         "image_path": item.image_path,

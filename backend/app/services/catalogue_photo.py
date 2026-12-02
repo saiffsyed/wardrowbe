@@ -37,7 +37,10 @@ proportions. Do not add, remove or redesign anything.
 Change only: smooth out creases and wrinkles, straighten it and lay it out neatly and \
 symmetrically (flat lay or invisible mannequin), soft even studio light, plain pure white \
 background, the whole garment in view and centred. No person, no hands, no text, no logos, no \
-props, no shadows on the background."""
+props, no shadows on the background.
+
+Frame it with clear white space on every side: the sleeves, collar, hem, straps and every other \
+edge must sit well inside the picture, never touching or cut off by its border."""
 
 
 class CatalogueError(Exception):
@@ -72,6 +75,18 @@ def picture_from_answer(answer: dict) -> bytes:
     raise CatalogueError("no picture in the answer")
 
 
+# Long garments get a tall frame; tops and everything else a square one, so wide sleeves fit.
+_TALL_ROLES = {"bottom", "full_body", "suit"}
+_TALL_KINDS = {"coat", "kurta", "kurti", "anarkali", "sherwani", "saree", "lehenga", "half-saree"}
+
+
+def frame_for(item) -> str:
+    from app.utils.garment_vocabulary import ITEM_ROLE
+
+    kind = (item.type or "").strip()
+    return "3:4" if kind in _TALL_KINDS or ITEM_ROLE.get(kind) in _TALL_ROLES else "1:1"
+
+
 def piece_of(item) -> str:
     """Which garment the picture is of, in words: the photo may show a person or more clothes."""
     kind = (item.subtype or item.type or "").replace("_", " ").replace("-", " ").strip()
@@ -93,10 +108,27 @@ The photo may show a person wearing it, or other clothes as well. Make the catal
     )
 
 
-async def generate(photo: Path, piece: str | None = None) -> bytes:
-    """The catalogue version of a photo (of the named piece, when given), as JPEG bytes."""
-    picture, _ = await generate_with(photo, piece)
+async def generate(photo: Path, piece: str | None = None, frame: str | None = None) -> bytes:
+    """The catalogue version of a photo (of the named piece, when given), as JPEG bytes, made
+    with the chosen picture model (Saiff chose Lite, 2 Dec) in the given frame ("1:1", "3:4")."""
+    picture, _ = await generate_with(photo, piece, model=await chosen_model(), frame=frame)
     return picture
+
+
+_lite_cache: dict[str, tuple[float, str | None]] = {}
+LITE_CACHE_S = 24 * 3600
+
+
+async def chosen_model() -> str:
+    """AI_IMAGE_CHOICE "lite" (default) uses the key's Lite picture model when Google offers one;
+    "standard" (or no Lite model) uses AI_IMAGE_MODEL."""
+    if os.environ.get("AI_IMAGE_CHOICE", "lite").strip().lower() != "lite":
+        return image_model()
+    cached = _lite_cache.get("lite")
+    if cached is None or time.time() - cached[0] > LITE_CACHE_S:
+        cached = (time.time(), await lite_image_model())
+        _lite_cache["lite"] = cached
+    return cached[1] or image_model()
 
 
 async def generate_with(
@@ -105,6 +137,7 @@ async def generate_with(
     *,
     model: str | None = None,
     size: str | None = None,
+    frame: str | None = None,
     feature: str = "catalogue_photo",
 ) -> tuple[bytes, int | None]:
     """(JPEG bytes, cost in millionths of a dollar) with a chosen picture model and size
@@ -113,8 +146,13 @@ async def generate_with(
     with Image.open(photo) as source:
         payload = base64.b64encode(_jpeg(source, INPUT_PX)).decode("ascii")
     config: dict = {"responseModalities": ["TEXT", "IMAGE"]}
+    image_config = {}
     if size:
-        config["imageConfig"] = {"imageSize": size}
+        image_config["imageSize"] = size
+    if frame:
+        image_config["aspectRatio"] = frame
+    if image_config:
+        config["imageConfig"] = image_config
     settings = get_settings()
     async with httpx.AsyncClient(timeout=httpx.Timeout(120.0, connect=10.0)) as client:
         try:

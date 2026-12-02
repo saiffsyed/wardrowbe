@@ -154,7 +154,11 @@ Three main areas: **Wardrobe** (tabs Clothes / Lookbook / Collections), **Outfit
   searches that way). Cheaper pictures: half size ("512", about $0.045) or a "Lite" picture model
   (about $0.034). **Compare picture models** (owner only, item ⋯ menu) makes one piece's catalogue
   photo as Standard, Half size and Lite (when Google offers a Lite model to the key) beside the own
-  photo, with each one's cost and Use. Saiff tries it on 3 clothes and decides. For the try-on
+  photo, with each one's cost and Use. **Saiff chose Lite (2 Dec)**: catalogue pictures use the
+  key's Lite picture model (`AI_IMAGE_CHOICE=lite`, falls back to the standard one); he will say if
+  the quality disappoints. Pictures are framed by kind (square for tops so sleeves fit, tall for
+  trousers, dresses, kurtas, sarees) and told to keep white space on every side, after a polo's
+  sleeves were cut off by the frame; pieces cut from an outfit photo get a little room around them. For the try-on
   (Stage 4), test Nano Banana 2 against Google's virtual try-on model (about $0.06, clothes only).
 - Expected use 20–100 try-ons a month; **spending limit €10 a month**, set both in the
   Google account and in the app (the app stops at the limit). Prices from comparison sites
